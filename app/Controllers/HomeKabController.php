@@ -162,7 +162,8 @@ class HomeKabController extends BaseController
     {
         session()->set('wilayah', 'provinsi');
         session()->set('groupuser', 'superadmin');
-        return redirect()->to(base_url(session()->get('wilayah') . '/' . session()->get('groupuser') . '/daftaruser'));
+        return redirect()->to(base_url(session()->get('wilayah') . '/' . session()->get('groupuser') . ''));
+        // return redirect()->to(base_url(session()->get('wilayah') . '/' . session()->get('groupuser') . '/daftaruser'));
     }
     public function pilihakses()
     {

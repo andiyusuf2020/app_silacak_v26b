@@ -28,7 +28,7 @@ $routes->post('simpantahun', 'HomeKabController::simpantahun');
 
 $routes->get('provinsi', 'HomeKabController::provinsi');
 $routes->group('provinsi/superadmin', ['filter' => 'role:superadmin'], function ($routes) {
-    // $routes->get('', 'UserController\Kabtanggamus\UserController::index');
+    $routes->get('', 'ProvinsiController\UtamaController::index');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
