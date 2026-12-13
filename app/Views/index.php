@@ -219,10 +219,12 @@
                 <!-- contenrow -->
                 <ul class="d-flex justify-content-center flex-wrap">
                     <li onclick="showModals()">
-                        <a class="normal" style="cursor: pointer;" href="<?= hash_url('/', ['wilayah' => 'lambar']) ?>">
+                        <a target="_blank" class="normal" style="cursor: pointer;" href="https://adbang7.lampungbaratkab.my.id/" <?php // hash_url('/', ['wilayah' => 'lambar']) 
+                                                                                                                                    ?>>
                             <img src="<?php echo base_url('cssportal/img_home'); ?>/lambar.png" alt>
                             <div class="caption">LAMPUNG BARAT</div>
                             <div class="info">
+
                             </div>
                         </a>
                     </li>

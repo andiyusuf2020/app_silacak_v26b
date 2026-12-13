@@ -58,8 +58,8 @@ class HomeKabController extends BaseController
             session()->set('wilayah', 'metro');
             session()->set('namawilayah', 'Kota Metro');
             session()->set('logokabkota', 'cssportal/img_home/metro.png');
-            session()->set('logobupati', 'cssportal/img_home/walkotmetro.png');
-            session()->set('logowakil', 'cssportal/img_home/wawalkotmetro.png');
+            session()->set('logobupati', 'cssportal/img_home/walkot_metro.jpg');
+            session()->set('logowakil', 'cssportal/img_home/wawalkot_metro.jpg');
             return redirect()->to(base_url('metro'));
         } elseif ($wilayah === 'lampungselatan') {
             // return view('maintenis/soon');
@@ -120,6 +120,12 @@ class HomeKabController extends BaseController
             // session()->set('wilayah', 'pringsewu');
             // session()->set('namawilayah', 'Kabupaten Pringsewu');
             // return redirect()->to(base_url('pringsewu'));
+        } elseif ($wilayah === 'bandarlampung') {
+            return view('maintenis/soon');
+            // session()->set('wilayah', 'pringsewu');
+            // session()->set('namawilayah', 'Kabupaten Pringsewu');
+            // return redirect()->to(base_url('pringsewu'));
+
         } elseif ($wilayah === 'tanggamus') {
             session()->set('wilayah', 'tanggamus');
             session()->set('namawilayah', 'Kabupaten Tanggamus');
@@ -132,8 +138,8 @@ class HomeKabController extends BaseController
             session()->set('wilayah', 'tulangbawang');
             session()->set('namawilayah', 'Kabupaten Tulang Bawang');
             session()->set('logokabkota', 'cssportal/img_home/tulangbawang.png');
-            session()->set('logobupati', 'cssportal/img_home/bupati_tulangbawang.jpg');
-            session()->set('logowakil', 'cssportal/img_home/wabup_tulangbawang.jpg');
+            session()->set('logobupati', 'cssportal/img_home/bupati_tuba.jpg');
+            session()->set('logowakil', 'cssportal/img_home/wabup_tuba.jpg');
             return redirect()->to(base_url('tulangbawang'));
         } elseif ($wilayah === 'tulangbawangbarat') {
             // return view('maintenis/soon');
@@ -149,8 +155,8 @@ class HomeKabController extends BaseController
             session()->set('wilayah', 'pesisirbarat');
             session()->set('namawilayah', 'Kabupaten Pesisir Barat');
             session()->set('logokabkota', 'cssportal/img_home/pesibar.png');
-            session()->set('logobupati', 'cssportal/img_home/bupati_pesisirbarat.jpg');
-            session()->set('logowakil', 'cssportal/img_home/wabup_pesisirbarat.jpg');
+            session()->set('logobupati', 'cssportal/img_home/bupati_pesbar.png');
+            session()->set('logowakil', 'cssportal/img_home/wabup_pesbar.png');
             return redirect()->to(base_url('pesisirbarat'));
         } else {
             // Handle the case when the wilayah parameter is not recognized

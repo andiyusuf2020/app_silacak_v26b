@@ -12,12 +12,17 @@
 
 <!-- <body class="img js-fullheight" style="background-image: url(<?= base_url() ?>csslogin/bg1.jpg);"> -->
 
-<body class="img js-fullheight" style="background-image: url(images/bg.jpg);">
+<body class="img js-fullheight" style="background-image: url(csslogin/bg_login.jpg);">
     <section class="ftco-section">
         <div class="cl-container">
             <div class="cl-row cl-justify-content-center">
                 <!-- <h2 class="heading-section">SiTAPIS</h2> -->
                 <div class="cl-col-md-6 cl-text-center cl-mb-5">
+                    <br>
+                    <h2 class="card-header"><?= esc('Anda Login di Wilayah ')  ?></h2>
+                    <h2 class="card-header"><?= session()->get('namawilayah')  ?></h2>
+                    <h2 class="card-header"><?= session()->get('groupuser')  ?></h2>
+
 
                     <img class="img-fluid" style="max-height: 200px;" src="<?php echo base_url('cssportal/img_home'); ?>/sitapis-kab.png" alt data-pagespeed-url-hash="2410369107" onload="pagespeed.CriticalImages.checkImageForCriticality(this);">
 
