@@ -88,6 +88,7 @@ class RealApbdModel extends Model
         if (!empty($bulan)) {
             $builder->where('bulan', $bulan);
             $builder->where('TAHUN', $tahun);
+            $builder->where('TOTAL_ANGGARAN >', 0);
         }
 
         $builder->groupBy([$dataview]);
@@ -126,6 +127,7 @@ class RealApbdModel extends Model
         if (!empty($bulan)) {
             $builder->where('bulan', $bulan);
             // $builder->where('KODE_UNIT_SKPD', $kdSU);
+            $builder->where('TOTAL_ANGGARAN >', 0);
             $builder->groupStart()
                 ->where('KODE_UNIT_SKPD', $kdSU)
                 ->orWhere('NAMA_UNIT_SKPD', $kdSU)
@@ -150,6 +152,7 @@ class RealApbdModel extends Model
         ')
             ->where('BULAN', $bulan)
             ->where('TAHUN', $tahun)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->groupBy(['KODE_UNIT_SKPD', 'NAMA_UNIT_SKPD'])
             ->get()
             ->getResultArray();
@@ -206,7 +209,8 @@ class RealApbdModel extends Model
             COUNT(KODE_SRO) AS total_sro,
             SUM(CASE WHEN TOTAL_REALISASI = 0 THEN 1 ELSE 0 END) AS total_sro_nol
         ')
-            ->where('BULAN', $bulan);
+            ->where('BULAN', $bulan)
+            ->where('TOTAL_ANGGARAN >', 0); // Filter untuk hanya menghitung SRO dengan anggaran > 0
 
         // // Filter fleksibel untuk Kode atau Nama Unit SKPD
         // $builder->groupStart()
@@ -315,7 +319,8 @@ class RealApbdModel extends Model
             SUM(TOTAL_ANGGARAN) AS total_anggaran,
             SUM(TOTAL_REALISASI) AS total_realisasi
         ')
-            ->where('BULAN', $bulan);
+            ->where('BULAN', $bulan)
+            ->where('TOTAL_ANGGARAN >', 0); // Filter untuk hanya menghitung SRO dengan anggaran > 0
 
         // Filter fleksibel untuk Kode atau Nama Unit SKPD
         $builder->groupStart()
@@ -508,8 +513,8 @@ class RealApbdModel extends Model
             SUM(TOTAL_ANGGARAN) AS total_anggaran,
             SUM(TOTAL_REALISASI) AS total_realisasi
         ')
-            ->where('BULAN', $bulan);
-
+            ->where('BULAN', $bulan)
+            ->where('TOTAL_ANGGARAN >', 0);
         // Filter fleksibel untuk Kode atau Nama Unit SKPD
         $builder->groupStart()
             ->where('KODE_UNIT_SKPD', $kdSU)
@@ -731,7 +736,8 @@ class RealApbdModel extends Model
             SUM(TOTAL_ANGGARAN) AS total_anggaran,
             SUM(TOTAL_REALISASI) AS total_realisasi
         ')
-            ->where('BULAN', $bulan);
+            ->where('BULAN', $bulan)
+            ->where('TOTAL_ANGGARAN >', 0);
 
         // Filter fleksibel untuk Kode atau Nama Unit SKPD
         $builder->groupStart()
@@ -899,6 +905,7 @@ class RealApbdModel extends Model
         ')
             ->where('BULAN', $bulan)
             ->where('NAMA_UNIT_SKPD', $kdSU)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->groupBy([
                 // 'KODE_UNIT_SKPD',
                 // 'NAMA_UNIT_SKPD',
@@ -1005,6 +1012,7 @@ class RealApbdModel extends Model
         ')
             ->where('BULAN', $bulan)
             ->where('NAMA_UNIT_SKPD', $kdSU)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->groupBy([
                 'KODE_UNIT_SKPD',
                 'NAMA_UNIT_SKPD',
@@ -1138,6 +1146,7 @@ class RealApbdModel extends Model
         ')
             ->where('BULAN', $bulan)
             ->where('NAMA_UNIT_SKPD', $kdSU)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->orderBy('KODE_PROGRAM', 'ASC')
             ->orderBy('KODE_GIAT', 'ASC')
             ->orderBy('KODE_SUB_GIAT', 'ASC')
@@ -1409,6 +1418,7 @@ class RealApbdModel extends Model
                 ) AS capaian_efisiensi
             ')
             ->where('CREATE_AT', $tgl)
+            ->where('TOTAL_ANGGARAN >', 0) // Filter untuk hanya menghitung SRO dengan anggaran > 0
             ->groupBy('nama_unit_skpd')
             ->orderBy('persen_capaian_anggaran', 'DESC')
             // ->limit(5)
@@ -1479,6 +1489,7 @@ class RealApbdModel extends Model
             // ->get()
             // ->getResultArray();
             ->where('CREATE_AT', $tgl)
+            ->where('TOTAL_ANGGARAN >', 0) // Filter untuk hanya menghitung SRO dengan anggaran > 0
             // ->where('KODE_UNIT_SKPD', $kdSU)
             // Filter fleksibel untuk Kode atau Nama Unit SKPD
             ->groupStart()
@@ -1547,6 +1558,7 @@ class RealApbdModel extends Model
     ')
             ->where('CREATE_AT', $tgl)
             ->where('TAHUN', $tahun)
+            ->where('TOTAL_ANGGARAN >', 0) // Filter untuk hanya menghitung SRO dengan anggaran > 0
             ->groupBy('nama_unit_skpd')
             ->orderBy('persen_capaian_anggaran', 'DESC')
             ->limit(10)
@@ -1618,6 +1630,7 @@ class RealApbdModel extends Model
             // ->getResultArray();
             ->where('CREATE_AT', $tgl)
             ->where('TAHUN', $tahun)
+            ->where('TOTAL_ANGGARAN >', 0) // Filter untuk hanya menghitung SRO dengan anggaran > 0
             // ->where('KODE_UNIT_SKPD', $kdSU)
             // // Filter fleksibel untuk Kode atau Nama Unit SKPD
             ->groupStart()
@@ -1648,6 +1661,7 @@ class RealApbdModel extends Model
         $totalAnggaranKeseluruhan = $builder->selectSum('TOTAL_ANGGARAN')
             ->selectcount('KODE_UNIT_SKPD', 'JumlahBelanja')
             ->where('KODE_UNIT_SKPD', $kdsu)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->get()->getRow()->TOTAL_ANGGARAN;
 
         // Query utama
@@ -1657,6 +1671,7 @@ class RealApbdModel extends Model
         $builder->where('KODE_UNIT_SKPD', $kdsu);
         $builder->where('tahun', session()->get('tahun'));
         $builder->where('CREATE_AT', $tglaktif);
+        $builder->where('TOTAL_ANGGARAN >', 0);
         $builder->groupBy('NAMA_PROGRAM');
 
         $result = $builder->get()->getResultArray();
@@ -1706,6 +1721,7 @@ class RealApbdModel extends Model
         $builder->selectCount('TOTAL_ANGGARAN', 'JumlahBelanja');
         $builder->where('tahun', $tahun);
         $builder->where('CREATE_AT', $tglaktif);
+        $builder->where('TOTAL_ANGGARAN >', 0);
         $builder->groupBy('NAMA_UNIT_SKPD');
         $builder->orderBy('TOTAL_REALISASI', 'ASC');
         $result = $builder->get()->getResultArray();
@@ -1751,6 +1767,7 @@ class RealApbdModel extends Model
             ->selectSum('REALISASI_SPJ', 'realisasi_spj')
             ->where('tahun', date('Y'))
             ->where('CREATE_AT', $tglaktif)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->groupBy('NAMA_UNIT_SKPD')
             ->get()
             ->getResultArray();
@@ -1766,6 +1783,7 @@ class RealApbdModel extends Model
                 ->selectSum('REALISASI_SPJ', 'realisasi_spj')
                 ->where('tahun', session()->get('tahun'))
                 ->where('CREATE_AT', $tglaktif)
+                ->where('TOTAL_ANGGARAN >', 0)
                 // ->where('TOTAL_ANGGARAN <>', 0)
                 // ->where('TOTAL_REALISASI <>', 0)
                 // // ->select('kode_skpd, nama_skpd, total_anggaran, realisasi')
@@ -1785,6 +1803,7 @@ class RealApbdModel extends Model
                 ->where('tahun', session()->get('tahun'))
                 ->where('CREATE_AT', $tglaktif)
                 ->where('NAMA_UNIT_SKPD', $nm_opd)
+                ->where('TOTAL_ANGGARAN >', 0)
                 ->groupBy('NAMA_UNIT_SKPD')
                 ->get()
                 ->getResultArray();
@@ -1801,6 +1820,7 @@ class RealApbdModel extends Model
                 ->selectSum('REALISASI_SPJ', 'realisasi_spj')
                 ->where('tahun', session()->get('tahun'))
                 ->where('CREATE_AT', session()->get('tglaktif'))
+                ->where('TOTAL_ANGGARAN >', 0)
                 ->groupBy('NAMA_UNIT_SKPD')
                 ->get()
                 ->getResultArray();
@@ -1814,6 +1834,7 @@ class RealApbdModel extends Model
                 ->where('tahun', session()->get('tahun'))
                 ->where('CREATE_AT', session()->get('tglaktif'))
                 ->where('NAMA_UNIT_SKPD', $nm_opd)
+                ->where('TOTAL_ANGGARAN >', 0)
                 ->groupBy('NAMA_UNIT_SKPD')
                 ->get()
                 ->getResultArray();
@@ -1829,6 +1850,7 @@ class RealApbdModel extends Model
             ->where('tahun', session()->get('tahun'))
             ->where('CREATE_AT', session()->get('tglaktif'))
             ->where('NAMA_UNIT_SKPD', $nm_opd)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->groupBy('NAMA_UNIT_SKPD')
             ->get()
             ->getRowArray();
@@ -1843,6 +1865,7 @@ class RealApbdModel extends Model
             ->where('tahun', session()->get('tahun'))
             ->where('CREATE_AT', '2026-07-29')
             ->where('NAMA_UNIT_SKPD', $nm_opd)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->groupBy('NAMA_UNIT_SKPD')
             ->get()
             ->getRowArray();
@@ -1874,6 +1897,7 @@ class RealApbdModel extends Model
             ->where('BULAN', $bulan)
             ->where('CREATE_AT', $tglaktif)
             ->where('NAMA_UNIT_SKPD', $nm_opd)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->groupBy('NAMA_SUB_GIAT')
             ->orderBy('KODE_SUB_GIAT', 'asc')
             ->get()
@@ -1892,6 +1916,7 @@ class RealApbdModel extends Model
             ->where('CREATE_AT', $tglaktif)
             ->where('KODE_UNIT_SKPD', $kdSU)
             ->where('KODE_SUB_GIAT', $kdSK)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->groupBy('NAMA_SUB_GIAT')
             ->orderBy('KODE_SUB_GIAT', 'asc')
             ->get()
@@ -1909,6 +1934,7 @@ class RealApbdModel extends Model
             // ->where('BULAN', $bulan)
             ->where('KODE_UNIT_SKPD', $kdSU)
             ->where('KODE_SUB_GIAT', $kdSK)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->groupBy('BULAN')
             // ->orderBy('KODE_SUB_GIAT', 'asc')
             ->get()
@@ -1923,6 +1949,7 @@ class RealApbdModel extends Model
             ->where('CREATE_AT', $tgldata)
             ->where('KODE_UNIT_SKPD', $kdSU)
             ->where('KODE_SUB_GIAT', $kdSK)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->orderBy('KODE_SRO', 'asc')
             ->get();
         // ->getResultArray();
@@ -1936,6 +1963,7 @@ class RealApbdModel extends Model
             ->where('CREATE_AT', $tgldata)
             ->where('NAMA_UNIT_SKPD', $kdSU)
             ->where('KODE_SUB_GIAT', $kdSK)
+
             ->orderBy('KODE_SRO', 'asc')
             ->get();
         // ->getResultArray();
@@ -1952,6 +1980,7 @@ class RealApbdModel extends Model
             ->where('CREATE_AT', $tglaktif)
             ->where('NAMA_UNIT_SKPD', $nm_opd)
             ->like('KODE_SRO', $kelbel)
+            ->where('TOTAL_ANGGARAN >', 0)
             // ->groupBy('NAMA_SUB_GIAT')
             ->get()
             ->getRowArray();
@@ -1970,6 +1999,7 @@ class RealApbdModel extends Model
             ->where('CREATE_AT', $tglaktif)
             ->where('NAMA_UNIT_SKPD', $nm_opd)
             ->like('NAMA_SRO', $rso)
+            ->where('TOTAL_ANGGARAN >', 0)
             // ->groupBy('NAMA_UNIT_SKPD')
             ->get()
             ->getRowArray();
@@ -1988,6 +2018,7 @@ class RealApbdModel extends Model
             ->where('BULAN', $bulan)
             ->where('CREATE_AT', $tglaktif)
             ->where('NAMA_UNIT_SKPD', $nm_opd)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->groupBy('NAMA_PROGRAM')
             ->orderBy('KODE_PROGRAM', 'asc')
             ->get()
@@ -2009,6 +2040,7 @@ class RealApbdModel extends Model
             ->where('CREATE_AT', $tglaktif)
             ->where('NAMA_UNIT_SKPD', $nm_opd)
             ->where('KODE_PROGRAM', $kdprogram)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->groupBy('KODE_GIAT')
             ->orderBy('KODE_GIAT', 'asc')
             ->get()
@@ -2051,6 +2083,7 @@ class RealApbdModel extends Model
             ->where('NAMA_UNIT_SKPD', $nm_opd)
             // ->where('KODE_PROGRAM', $kdprogram)
             // ->where('KODE_GIAT', $kdgiat)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->groupBy('NAMA_SUB_GIAT')
             ->orderBy('KODE_SUB_GIAT', 'asc')
             ->get()
@@ -2072,6 +2105,7 @@ class RealApbdModel extends Model
             ->where('KODE_PROGRAM', $kdprogram)
             ->where('KODE_GIAT', $kdgiat)
             ->where('KODE_SUB_GIAT', $kdsubgiat)
+            ->where('TOTAL_ANGGARAN >', 0)
             ->groupBy('NAMA_SRO')
             ->orderBy('KODE_SRO', 'asc')
             ->get()
