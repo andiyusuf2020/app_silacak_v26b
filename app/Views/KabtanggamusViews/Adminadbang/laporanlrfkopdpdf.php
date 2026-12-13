@@ -110,8 +110,8 @@
                         <td class="text-center"><?= $no++ ?></td>
                         <td class="text-center"><?= esc($row['kode']) ?></td>
                         <td><?= esc($row['nama']) ?></td>
-                        <td class="text-right">Rp <?= number_format($row['anggaran'], 0, ',', '.') ?></td>
-                        <td class="text-right">Rp <?= number_format($row['realisasi'], 0, ',', '.') ?></td>
+                        <td class="text-right"> <?= number_format($row['anggaran'], 0, ',', '.') ?></td>
+                        <td class="text-right"> <?= number_format($row['realisasi'], 0, ',', '.') ?></td>
                         <td class="text-center"><?= number_format($row['sro']) ?></td>
                         <td class="text-center"><?= number_format($row['sro_nol']) ?></td>
                         <td class="text-center"><?= number_format($row['capaian_realisasi'], 2, ',', '.') ?>%</td>

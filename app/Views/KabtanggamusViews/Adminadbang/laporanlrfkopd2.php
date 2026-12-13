@@ -174,14 +174,14 @@
                     field: "anggaran",
                     hozAlign: "right",
                     headerHozAlign: "right",
-                    formatter: cell => "Rp " + new Intl.NumberFormat("id-ID").format(cell.getValue())
+                    formatter: cell => new Intl.NumberFormat("id-ID").format(cell.getValue())
                 },
                 {
                     title: "REALISASI",
                     field: "realisasi",
                     hozAlign: "right",
                     headerHozAlign: "right",
-                    formatter: cell => "Rp " + new Intl.NumberFormat("id-ID").format(cell.getValue())
+                    formatter: cell => new Intl.NumberFormat("id-ID").format(cell.getValue())
                 },
                 {
                     title: "JUMLAH<br>OUTPUT<br>SUB-RINCIAN-OBJEK <br> BELANJA",
@@ -263,8 +263,8 @@
 
             let avgSro = data.length > 0 ? (sumSro / data.length).toFixed(2) : 0;
 
-            document.getElementById("statAnggaran").textContent = "Rp " + new Intl.NumberFormat("id-ID").format(totalAnggaran);
-            document.getElementById("statRealisasi").textContent = "Rp " + new Intl.NumberFormat("id-ID").format(totalRealisasi);
+            document.getElementById("statAnggaran").textContent = new Intl.NumberFormat("id-ID").format(totalAnggaran);
+            document.getElementById("statRealisasi").textContent = new Intl.NumberFormat("id-ID").format(totalRealisasi);
             document.getElementById("statRataSro").textContent = avgSro + "%";
 
             // Update Chart top 5 SRO terendah

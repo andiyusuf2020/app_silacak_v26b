@@ -19,7 +19,6 @@
                     <span class="badge bg-primary px-3 py-2 fs-6">Periode Bulan: <?= esc($bulan ?? 'Semua') ?></span>
                 </div>
             </div>
-
             <!-- Filter Card -->
             <div class="card shadow-sm border-0 mb-4 rounded-4">
                 <div class="card-body">
