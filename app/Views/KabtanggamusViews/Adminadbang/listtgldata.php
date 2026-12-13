@@ -5,6 +5,10 @@
         <div class="col-md-9">
             <div class="card">
                 <div class="card-header">
+                    <div class="card-header bg-warning py-3">
+                        Periode Aktif data, Bulan: <?= $bulan ?> per-tanggal: <?= date('d-m-Y', strtotime($tglapbdaktif['tanggal'])) ?>
+                    </div>
+
                     <h3 class="card-title">PILIH PERIODE DATA REALISASI APBD </h3>
                     <?php if (session()->getFlashdata('message')): ?>
                         <div class="alert alert-primary" role="alert">
