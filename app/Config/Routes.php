@@ -68,6 +68,7 @@ $routes->group('pesisirbarat/Adminadbang', ['filter' => 'role:Adminadbang'], fun
     $routes->post('cetakpdfrekap', 'KabPesbarController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -98,6 +99,7 @@ $routes->group('pesisirbarat/skpdkab', ['filter' => 'role:skpdkab'], function ($
     $routes->post('cetakpdfrekap', 'KabPesbarController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -133,6 +135,7 @@ $routes->group('lampungtengah/Adminadbang', ['filter' => 'role:Adminadbang'], fu
     $routes->post('cetakpdfrekap', 'KabLamtengController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -163,6 +166,7 @@ $routes->group('lampungtengah/skpdkab', ['filter' => 'role:skpdkab'], function (
     $routes->post('cetakpdfrekap', 'KabLamtengController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -198,6 +202,7 @@ $routes->group('metro/Adminadbang', ['filter' => 'role:Adminadbang'], function (
     $routes->post('cetakpdfrekap', 'KabMetroController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -228,6 +233,7 @@ $routes->group('metro/skpdkab', ['filter' => 'role:skpdkab'], function ($routes)
     $routes->post('cetakpdfrekap', 'KabMetroController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -263,6 +269,7 @@ $routes->group('lampungtimur/Adminadbang', ['filter' => 'role:Adminadbang'], fun
     $routes->post('cetakpdfrekap', 'KabLamtimController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -293,6 +300,7 @@ $routes->group('lampungtimur/skpdkab', ['filter' => 'role:skpdkab'], function ($
     $routes->post('cetakpdfrekap', 'KabLamtimController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -328,6 +336,7 @@ $routes->group('tulangbawang/Adminadbang', ['filter' => 'role:Adminadbang'], fun
     $routes->post('cetakpdfrekap', 'KabTubaController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -358,6 +367,7 @@ $routes->group('tulangbawang/skpdkab', ['filter' => 'role:skpdkab'], function ($
     $routes->post('cetakpdfrekap', 'KabTubaController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -393,6 +403,7 @@ $routes->group('waykanan/Adminadbang', ['filter' => 'role:Adminadbang'], functio
     $routes->post('cetakpdfrekap', 'KabWaykananController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -423,6 +434,7 @@ $routes->group('waykanan/skpdkab', ['filter' => 'role:skpdkab'], function ($rout
     $routes->post('cetakpdfrekap', 'KabWaykananController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -459,6 +471,7 @@ $routes->group('mesuji/Adminadbang', ['filter' => 'role:Adminadbang'], function 
     $routes->post('cetakpdfrekap', 'KabMesujiController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -489,6 +502,7 @@ $routes->group('mesuji/skpdkab', ['filter' => 'role:skpdkab'], function ($routes
     $routes->post('cetakpdfrekap', 'KabMesujiController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -524,6 +538,7 @@ $routes->group('tulangbawangbarat/Adminadbang', ['filter' => 'role:Adminadbang']
     $routes->post('cetakpdfrekap', 'KabtbbController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -554,6 +569,7 @@ $routes->group('tulangbawangbarat/skpdkab', ['filter' => 'role:skpdkab'], functi
     $routes->post('cetakpdfrekap', 'KabtbbController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -589,6 +605,7 @@ $routes->group('lampungselatan/Adminadbang', ['filter' => 'role:Adminadbang'], f
     $routes->post('cetakpdfrekap', 'KablamselController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -620,6 +637,7 @@ $routes->group('lampungselatan/skpdkab', ['filter' => 'role:skpdkab'], function 
     $routes->post('cetakpdfrekap', 'KablamselController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -656,6 +674,7 @@ $routes->group('lampungutara/skpdkab', ['filter' => 'role:skpdkab'], function ($
     $routes->post('cetakpdfrekap', 'KablampuraController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -686,6 +705,7 @@ $routes->group('lampungutara/Adminadbang', ['filter' => 'role:Adminadbang'], fun
     $routes->post('cetakpdfrekap', 'KablampuraController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
@@ -711,7 +731,6 @@ $routes->group('tanggamus/skpdkab', ['filter' => 'role:skpdkab'], function ($rou
     $routes->get('getChartDataOpdRangking', 'KabtanggamusController\AdminAdbangController::getChartDataOpdRangking');
     $routes->post('uploadapbd', 'KabtanggamusController\AdminAdbangController::uploadapbd');
     $routes->post('exportExcelLrfkOpd', 'KabtanggamusController\AdminAdbangController::exportExcelLrfkOpd');
-
     $routes->get('realisasi/get-tren-bulanan', 'KabtanggamusController\AdminAdbangController::getTrenBulanan');
     $routes->get('realisasi/get-summary', 'KabtanggamusController\AdminAdbangController::getSummaryByPeriode'); // Endpoint AJAX Filter
     $routes->post('realisasi/store', 'KabtanggamusController\AdminAdbangController::storependapatan'); ///====for user adminadbang
@@ -726,6 +745,7 @@ $routes->group('tanggamus/skpdkab', ['filter' => 'role:skpdkab'], function ($rou
     $routes->post('cetakpdfrekap', 'KabtanggamusController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('anggaran-kas/store', 'KabtanggamusController\AdminAdbangController::storeangkas_ajax');
@@ -756,6 +776,7 @@ $routes->group('tanggamus/Adminadbang', ['filter' => 'role:Adminadbang'], functi
     $routes->post('cetakpdfrekap', 'KabtanggamusController\AdminAdbangController::cetakpdfrekapperakun');
     $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
     $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
