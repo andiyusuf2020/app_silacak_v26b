@@ -57,10 +57,10 @@
             <?php endif; ?>
             <div class="card-header">
                 <img src="<?= base_url() ?>/cssportal/img_home/sitapis-kab.png" class="img-preview"
-                    style="max-width: 300px; justify-content: center; align-items: center;">
+                    style="max-width: 350px; justify-content: center; align-items: center;">
             </div>
             <div class="card-body login-card-body">
-                <p class="login-box-msg">Bagian Administrasi Pembangunan Setda Kabupaten.....</p>
+                <p class="login-box-msg">Bagian Administrasi Pembangunan Setda <?= session()->get('namawilayah')  ?></p>
                 <?= form_open_multipart('simpantahun'); ?>
                 <?= csrf_field(); ?>
                 <div class="input-group mb-1">
@@ -73,15 +73,15 @@
                 </div>
                 <!--begin::Row-->
                 <div class="row">
-                    <div class="col-4">
+                    <div class="col-6">
                         <div class="d-grid gap-2">
                             <button type="submit" class="btn btn-primary">MASUK</button>
                         </div>
                     </div>
-                    <div class="col-5">
-                        <div class="d-grid gap-4">
-                            <a href="<?= base_url('logout'); ?>" class="nav-link"><button type="button" class="btn btn-primary">KELUAR</button></a>
-
+                    <div class="col-6">
+                        <div class="d-grid gap-2">
+                            <a href="<?= base_url('logout'); ?>">
+                                <button type="button" class="btn btn-primary">KELUAR</button></a>
                         </div>
                     </div>
                     <!-- /.col -->

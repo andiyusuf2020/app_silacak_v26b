@@ -20,8 +20,18 @@
                     <div class="card shadow-sm border-0">
                         <div class="card-header bg-transparent py-3">
                             <h3 class="card-title fw-bold text-dark m-0">
-                                <i class="bi bi-bar-chart-fill me-2 text-primary"></i>Top 10 Capaian Realisasi Anggaran SKPD <?= session()->get('namawilayah') ?>
+                                <?php if (session()->get('groupuser') == 'skpdkab') { ?>
+                                    <i class="bi bi-bar-chart-fill me-2 text-primary"></i>Grafik Capaian Realisasi Anggaran:
+                                    <?= $dataopdadmin[0]['NAMA_UNIT_SKPD'] ?>
+                                    <?= session()->get('namawilayah') ?><br>
+                                <?php } ?>
+                                <?php if (session()->get('groupuser') == 'Adminadbang') { ?>
+                                    <i class="bi bi-bar-chart-fill me-2 text-primary"></i>Top 10 Capaian Realisasi Anggaran SKPD <?= session()->get('namawilayah') ?>
+                                <?php } ?>
                             </h3>
+                        </div>
+                        <div class="card-header bg-warning py-3">
+                            Periode Aktif data, Bulan: <?= $bulan ?> per-tanggal: <?= date('d-m-Y', strtotime($tglapbdaktif['tanggal'])) ?>
                         </div>
                         <div class="card-body">
                             <div style="height: 320px; position: relative;">

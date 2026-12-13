@@ -601,15 +601,16 @@
                         headerFilter: 'input'
                     },
                     {
-                        title: 'OPD',
-                        field: 'sub_unit',
-                        headerFilter: 'input'
-                    },
-
-                    {
-                        title: 'Name Lengkap',
+                        title: 'Nama SKPD, Nama Lengkap & NIP',
                         field: 'nama',
-                        headerFilter: 'input'
+                        headerFilter: 'input',
+                        formatter: function(cell) {
+                            const data = cell.getRow().getData();
+                            const sub_unit = data.sub_unit || '-';
+                            const nama = data.nama || '-';
+                            const nip = data.nip || '-';
+                            return `<small class="text-muted">${sub_unit}</small><br>${nama}<br><small class="text-muted">NIP: ${nip}</small>`;
+                        }
                     },
                     {
                         title: 'Role',
@@ -690,6 +691,7 @@
                             }
                             if (rowData.groupuser == 'Adminadbang' || rowData.groupuser == 'superadmin') {
                                 return `
+                                    <a href="updateuser?token=${rowData.update_token_profileuser}" class="btn btn-sm btn-warning">Update Profile</a><br>
                                     <a href="updateuser?token=${rowData.update_token_groupuser}" class="btn btn-sm btn-primary">Update Role</a><br>
                                     <a href="updateuser?token=${rowData.update_token_opduser}" class="btn btn-sm btn-info">Update OPD</a><br>
                                     <a href="updateuser?token=${rowData.update_token_passuser}" class="btn btn-sm btn-warning">Update Password</a><br>
@@ -711,7 +713,7 @@
                                 value: value
                             },
                             {
-                                field: 'email',
+                                field: 'sub_unit',
                                 type: 'like',
                                 value: value
                             },

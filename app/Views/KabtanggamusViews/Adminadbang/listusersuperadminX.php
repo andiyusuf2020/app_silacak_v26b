@@ -27,6 +27,8 @@
         })(window, document, 'script', 'dataLayer');
     </script>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="csrf-token-name" content="<?= csrf_token() ?>">
+    <meta name="csrf-token-value" content="<?= csrf_hash() ?>">
     <title>SiTAPIS-KAB | Data User </title>
 
     <!--begin::Theme Init (prevents flash of incorrect theme on load, #6043)-->
@@ -35,8 +37,6 @@
             'use strict';
             const root = document.documentElement;
 
-            // Applications with their own theming opt out of AdminLTE's color mode
-            // entirely, here as well as in the bundle.
             if (root.getAttribute('data-lte-color-mode') === 'off') {
                 return;
             }
@@ -46,10 +46,8 @@
             try {
                 stored = localStorage.getItem(STORAGE_KEY);
             } catch {
-                // localStorage may be unavailable (private mode, sandboxed iframe).
+                // localStorage may be unavailable.
             }
-            // Mirror the precedence in color-mode.ts: the visitor's stored choice
-            // wins, then a theme this page declared itself, then the OS preference.
             const authored = root.getAttribute('data-bs-theme');
             let resolved = 'light';
             if (stored === 'dark' || stored === 'light') {
@@ -61,8 +59,6 @@
             }
             root.setAttribute('data-bs-theme', resolved);
             root.style.colorScheme = resolved;
-            // Flag values computed here, so the bundle does not mistake them for a
-            // theme the page declared and stop following the OS preference.
             if (resolved !== authored) {
                 root.setAttribute('data-lte-theme-resolved', '');
             }
@@ -78,8 +74,8 @@
     <!--end::Accessibility Meta Tags-->
 
     <!--begin::Primary Meta Tags-->
-    <meta name="title" content="SiTAPIS-KAB | Data User" />
-    <meta name="Adbang" content="SiTAPIS-KAB" />
+    <meta name="title" content="AdminLTE 4 | Data Tables" />
+    <meta name="author" content="ColorlibHQ" />
     <meta
         name="description"
         content="AdminLTE is a free Bootstrap 5 admin dashboard template with almost 50 example pages, built with vanilla JS and designed with accessibility in mind." />
@@ -89,7 +85,6 @@
     <!--end::Primary Meta Tags-->
 
     <!--begin::Accessibility Features-->
-    <!-- Skip links will be dynamically added by accessibility.js -->
     <meta name="supported-color-schemes" content="light dark" />
     <link rel="preload" href="<?= base_url() ?>dist_v4/css/adminlte.css" as="style" />
     <!--end::Accessibility Features-->
@@ -228,8 +223,8 @@
     <div class="app-wrapper">
         <!--begin::Header-->
         <?php echo view('template/_part/nav'); ?>
-
         <!--end::Header-->
+
         <!--begin::Sidebar-->
         <?php
         $wilayah = session()->get('wilayah');
@@ -241,26 +236,85 @@
         if (!($wilayah != '' || $groupuser != '' || $groupmenu != '')) {
             return redirect()->to(base_url('logout'));
         }
-        /*
-        * Menu untuk kabupaten tanggamus===========================
-        */
-        if ($wilayah == 'tanggamus' && $groupuser == 'superadmin') {
-            echo view('template/_part/menukabtanggamus/menusuperadmin');
-        }
 
+        if ($wilayah == 'tanggamus' && $groupuser == 'Adminadbang') {
+            echo view('template/_part/menukabtanggamus/menuadminadbang');
+        }
+        if ($wilayah == 'tanggamus' && $groupuser == 'skpdkab') {
+            echo view('template/_part/menukabtanggamus/menuopdkab');
+        }
+        if ($wilayah == 'lampungutara' && $groupuser == 'skpdkab') {
+            echo view('template/_part/menukabtanggamus/menuopdkab');
+        }
+        if ($wilayah == 'lampungutara' && $groupuser == 'Adminadbang') {
+            echo view('template/_part/menukabtanggamus/menuadminadbang');
+        }
+        if ($wilayah == 'lampungselatan' && $groupuser == 'skpdkab') {
+            echo view('template/_part/menukabtanggamus/menuopdkab');
+        }
+        if ($wilayah == 'lampungselatan' && $groupuser == 'Adminadbang') {
+            echo view('template/_part/menukabtanggamus/menuadminadbang');
+        }
+        if ($wilayah == 'tulangbawangbarat' && $groupuser == 'skpdkab') {
+            echo view('template/_part/menukabtanggamus/menuopdkab');
+        }
+        if ($wilayah == 'tulangbawangbarat' && $groupuser == 'Adminadbang') {
+            echo view('template/_part/menukabtanggamus/menuadminadbang');
+        }
+        if ($wilayah == 'mesuji' && $groupuser == 'skpdkab') {
+            echo view('template/_part/menukabtanggamus/menuopdkab');
+        }
+        if ($wilayah == 'mesuji' && $groupuser == 'Adminadbang') {
+            echo view('template/_part/menukabtanggamus/menuadminadbang');
+        }
+        if ($wilayah == 'waykanan' && $groupuser == 'skpdkab') {
+            echo view('template/_part/menukabtanggamus/menuopdkab');
+        }
+        if ($wilayah == 'waykanan' && $groupuser == 'Adminadbang') {
+            echo view('template/_part/menukabtanggamus/menuadminadbang');
+        }
+        if ($wilayah == 'tulangbawang' && $groupuser == 'skpdkab') {
+            echo view('template/_part/menukabtanggamus/menuopdkab');
+        }
+        if ($wilayah == 'tulangbawang' && $groupuser == 'Adminadbang') {
+            echo view('template/_part/menukabtanggamus/menuadminadbang');
+        }
+        if ($wilayah == 'lampungtimur' && $groupuser == 'skpdkab') {
+            echo view('template/_part/menukabtanggamus/menuopdkab');
+        }
+        if ($wilayah == 'lampungtimur' && $groupuser == 'Adminadbang') {
+            echo view('template/_part/menukabtanggamus/menuadminadbang');
+        }
+        if ($wilayah == 'metro' && $groupuser == 'skpdkab') {
+            echo view('template/_part/menukabtanggamus/menuopdkab');
+        }
+        if ($wilayah == 'metro' && $groupuser == 'Adminadbang') {
+            echo view('template/_part/menukabtanggamus/menuadminadbang');
+        }
+        if ($wilayah == 'lampungtengah' && $groupuser == 'skpdkab') {
+            echo view('template/_part/menukabtanggamus/menuopdkab');
+        }
+        if ($wilayah == 'lampungtengah' && $groupuser == 'Adminadbang') {
+            echo view('template/_part/menukabtanggamus/menuadminadbang');
+        }
+        if ($wilayah == 'pesisirbarat' && $groupuser == 'skpdkab') {
+            echo view('template/_part/menukabtanggamus/menuopdkab');
+        }
+        if ($wilayah == 'pesisirbarat' && $groupuser == 'Adminadbang') {
+            echo view('template/_part/menukabtanggamus/menuadminadbang');
+        }
         ?>
         <!--end::Sidebar-->
+
         <main class="app-main">
             <div class="app-content-header">
                 <div class="container-fluid">
-                    <!--begin::Row-->
                     <div class="row">
                         <div class="col-sm-9">
                             <h3 class="mb-0"><?= $titlepage ?></h3>
                         </div>
                         <div class="col-sm-3">
                             <nav aria-label="breadcrumb">
-
                                 <ol class="breadcrumb float-sm-end">
                                     <li class="breadcrumb-item"><a href="#">Home</a></li>
                                     <li class="breadcrumb-item active" aria-current="page"><?= $groupuser ?></li>
@@ -279,11 +333,13 @@
                             </nav>
                         </div>
                     </div>
-                    <!--end::Row-->
                 </div>
             </div>
+
             <div class="app-content">
                 <div class="container-fluid">
+                    <div id="alert-container"></div>
+
                     <div class="card">
                         <div class="card-header">
                             <h3 class="card-title">Users</h3>
@@ -307,10 +363,6 @@
                                     <i class="bi bi-filetype-csv me-1" aria-hidden="true"></i>
                                     Export CSV
                                 </button>
-                                <button id="export-json" type="button" class="btn btn-sm btn-outline-secondary">
-                                    <i class="bi bi-filetype-json me-1" aria-hidden="true"></i>
-                                    Export JSON
-                                </button>
                                 <button id="print-table" type="button" class="btn btn-sm btn-outline-secondary">
                                     <i class="bi bi-printer me-1" aria-hidden="true"></i>
                                     Print
@@ -327,37 +379,83 @@
                 </div>
             </div>
         </main>
+
+        <!--begin::Modal Edit Nama & NIP-->
+        <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <form id="form-edit-user">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="editUserModalLabel">
+                                <i class="bi bi-pencil-square me-1"></i> Edit Nama &amp; NIP User
+                            </h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <input type="hidden" id="edit-user-id" name="id">
+                            <input type="hidden" id="edit-token" name="token">
+
+                            <div class="alert alert-light border py-2 mb-3 small">
+                                <div><strong>Username:</strong> <span id="info-username">-</span></div>
+                                <div><strong>SKPD / Unit:</strong> <span id="info-subunit">-</span></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="edit-nama" class="form-label fw-semibold">Nama Lengkap <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="edit-nama" name="nama" placeholder="Masukkan nama lengkap" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="edit-nip" class="form-label fw-semibold">NIP</label>
+                                <input type="text" class="form-control" id="edit-nip" name="nip" placeholder="Contoh: 198501012010011001" maxlength="30">
+                                <div class="form-text">Kosongkan atau isi <code>-</code> jika belum memiliki NIP.</div>
+                            </div>
+
+                            <div id="modal-alert" class="d-none"></div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-primary" id="btn-save-user">
+                                <i class="bi bi-check-lg me-1"></i> Simpan Perubahan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <!--end::Modal Edit Nama & NIP-->
+
         <!--begin::Footer-->
         <footer class="app-footer">
-            <!--begin::To the end-->
             <div class="float-end d-none d-sm-inline">Anything you want</div>
-            <!--end::To the end-->
-            <!--begin::Copyright-->
             <strong>
-                Copyright &copy; 2014-2026&nbsp;
-                <a href="https://adminlte.io" class="text-decoration-none">AdminLTE.io</a>.
+                Copyright &copy; 2019-2026&nbsp;
+                <a href="https://adbang.lampungprov.go.id" class="text-decoration-none">Biro Adbang Prov.Lampung</a>.
             </strong>
             All rights reserved.
-            <!--end::Copyright-->
         </footer>
         <!--end::Footer-->
     </div>
+
     <!--begin::Third Party Plugin(OverlayScrollbars)-->
     <script
         src="https://cdn.jsdelivr.net/npm/overlayscrollbars@2.11.0/browser/overlayscrollbars.browser.es6.min.js"
         crossorigin="anonymous"></script>
-    <!--end::Third Party Plugin(OverlayScrollbars)--><!--begin::Required Plugin(popperjs for Bootstrap 5)-->
+    <!--end::Third Party Plugin(OverlayScrollbars)-->
+    <!--begin::Required Plugin(popperjs for Bootstrap 5)-->
     <script
         src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
         crossorigin="anonymous"></script>
-    <!--end::Required Plugin(popperjs for Bootstrap 5)--><!--begin::Required Plugin(Bootstrap 5)-->
+    <!--end::Required Plugin(popperjs for Bootstrap 5)-->
+    <!--begin::Required Plugin(Bootstrap 5)-->
     <script
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"
         crossorigin="anonymous"></script>
-    <!--end::Required Plugin(Bootstrap 5)--><!--begin::Required Plugin(AdminLTE)-->
+    <!--end::Required Plugin(Bootstrap 5)-->
+    <!--begin::Required Plugin(AdminLTE)-->
     <script src="<?= base_url() ?>dist_v4/js/adminlte.js"></script>
     <!--end::Required Plugin(AdminLTE)-->
-    <!--begin::OverlayScrollbars Configure-->
+
     <script>
         const SELECTOR_SIDEBAR_WRAPPER = '.sidebar-wrapper';
         const Default = {
@@ -367,8 +465,6 @@
         };
         document.addEventListener('DOMContentLoaded', function() {
             const sidebarWrapper = document.querySelector(SELECTOR_SIDEBAR_WRAPPER);
-
-            // Disable OverlayScrollbars on mobile devices to prevent touch interference
             const isMobile = window.innerWidth <= 992;
 
             if (
@@ -386,21 +482,12 @@
             }
         });
     </script>
-    <!--end::OverlayScrollbars Configure-->
-    <!--begin::Charts follow the colour mode-->
+
     <script>
-        // ApexCharts draws light-theme tooltips and axis text unless told otherwise,
-        // which is unreadable in dark mode (#6105). Give it the page's colour mode as
-        // a global default before any chart is created — this runs before the chart
-        // pages' own scripts — and keep every chart that has a `chart.id` in step
-        // when the mode changes (ColorMode, the OS in auto mode, or your own code).
         (() => {
             'use strict';
             const mode = () =>
                 document.documentElement.getAttribute('data-bs-theme') === 'dark' ? 'dark' : 'light';
-            // `Apex` is ApexCharts' global-options object; it must exist before the library loads.
-            // theme.mode also sets a dark chart background — keep the card's instead.
-            // eslint-disable-next-line unicorn/no-global-object-property-assignment
             globalThis.Apex ||= {};
             const apex = globalThis.Apex;
             apex.theme = {
@@ -431,13 +518,6 @@
             });
         })();
     </script>
-    <!--end::Charts follow the colour mode-->
-
-    <!--begin::Color Mode Toggle-->
-    <!-- The light/dark/auto switcher ships in adminlte.js as the ColorMode
-     module (since 4.1) — no page script needed. Only the no-flash snippet
-     in <head> stays inline, because it must run before first paint. -->
-    <!--end::Color Mode Toggle-->
 
     <script
         src="https://cdn.jsdelivr.net/npm/tabulator-tables@6.4.0/dist/js/tabulator.min.js"
@@ -455,30 +535,81 @@
         };
 
         document.addEventListener('DOMContentLoaded', () => {
-
-
             const data = <?php echo $datajson; ?>;
-            // Fungsi enkripsi (Base64)
-            function encryptUrl(url) {
-                return btoa(url);
+            let selectedRow = null;
+
+            let csrfName = document.querySelector('meta[name="csrf-token-name"]')?.content || '';
+            let csrfHash = document.querySelector('meta[name="csrf-token-value"]')?.content || '';
+
+            const modalEl = document.getElementById('editUserModal');
+            const editModal = new bootstrap.Modal(modalEl);
+            const editForm = document.getElementById('form-edit-user');
+            const modalAlert = document.getElementById('modal-alert');
+            const btnSaveUser = document.getElementById('btn-save-user');
+
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text ?? '';
+                return div.innerHTML;
             }
 
-            // Fungsi dekripsi (Base64)
-            function decryptUrl(encoded) {
-                return atob(encoded);
+            function showPageAlert(type, message) {
+                const container = document.getElementById('alert-container');
+                container.innerHTML = `
+                    <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+                        ${message}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `;
             }
 
-            // Fungsi hashing SHA-256 (async)
-            async function hashSHA256(message) {
-                const msgBuffer = new TextEncoder().encode(message);
-                const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
-                const hashArray = Array.from(new Uint8Array(hashBuffer));
-                return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+            function showModalAlert(type, message) {
+                modalAlert.className = `alert alert-${type} py-2 small`;
+                modalAlert.textContent = message;
+                modalAlert.classList.remove('d-none');
             }
 
-            const prefix = "updateuser/";
+            function hideModalAlert() {
+                modalAlert.classList.add('d-none');
+                modalAlert.textContent = '';
+            }
+
+            function updateCsrfToken(newName, newHash) {
+                if (newName) csrfName = newName;
+                if (newHash) {
+                    csrfHash = newHash;
+                    const metaVal = document.querySelector('meta[name="csrf-token-value"]');
+                    if (metaVal) metaVal.content = newHash;
+                }
+            }
+
+            // Buka modal dan isi data sesuai user yang dipilih
+            window.openEditUserModal = function(rowId) {
+                const row = table.getRow(rowId);
+                if (!row) return;
+
+                selectedRow = row;
+                const rowData = row.getData();
+
+                hideModalAlert();
+                document.getElementById('edit-user-id').value = rowData.id ?? '';
+                document.getElementById('edit-token').value = rowData.update_token_profileuser ?? rowData.update_token_aktif ?? '';
+                document.getElementById('info-username').textContent = rowData.username || '-';
+                document.getElementById('info-subunit').textContent = rowData.sub_unit || '-';
+                document.getElementById('edit-nama').value = (rowData.nama && rowData.nama !== '-') ? rowData.nama : '';
+                document.getElementById('edit-nip').value = (rowData.nip && rowData.nip !== '-') ? rowData.nip : '';
+
+                editModal.show();
+                modalEl.addEventListener('shown.bs.modal', () => {
+                    document.getElementById('edit-nama').focus();
+                }, {
+                    once: true
+                });
+            };
+
             const table = new Tabulator('#users-table', {
                 data: data,
+                index: 'id',
                 layout: 'fitColumns',
                 pagination: true,
                 paginationSize: 10,
@@ -486,26 +617,39 @@
                 movableColumns: true,
                 columns: [{
                         title: '#',
-                        field: 'id',
+                        field: 'no',
                         width: 60,
                         headerSort: true
                     },
                     {
-                        title: 'Name',
+                        title: 'Nama User & Email terdaftar',
                         field: 'username',
-                        headerFilter: 'input'
+                        headerFilter: 'input',
+                        formatter: function(cell) {
+                            const rowData = cell.getRow().getData();
+                            const username = escapeHtml(rowData.username || '-');
+                            const email = escapeHtml(rowData.email || '-');
+                            return `Username: <strong>${username}</strong><br><small class="text-muted">Email: ${email}</small>`;
+                        }
                     },
                     {
-                        title: 'Email',
-                        field: 'email',
-                        headerFilter: 'input'
+                        title: 'Nama SKPD, Nama Lengkap & NIP',
+                        field: 'nama',
+                        headerFilter: 'input',
+                        formatter: function(cell) {
+                            const rowData = cell.getRow().getData();
+                            const sub_unit = escapeHtml(rowData.sub_unit || '-');
+                            const nama = escapeHtml(rowData.nama || '-');
+                            const nip = escapeHtml(rowData.nip || '-');
+                            return `<small class="text-muted">${sub_unit}</small><br>${nama}<br><small class="text-muted">NIP: ${nip}</small>`;
+                        }
                     },
                     {
                         title: 'Role',
                         field: 'group_name',
                         headerFilter: 'list',
                         headerFilterParams: {
-                            values: ['', 'Admin', 'Editor', 'Viewer']
+                            values: ['', 'Adminadbang', 'skpdkab']
                         },
                         width: 120,
                     },
@@ -513,18 +657,30 @@
                         title: 'Status',
                         field: 'active',
                         formatter: function(cell) {
+                            const rowData = cell.getRow().getData();
                             const value = cell.getValue();
-                            // Jika nilai 1 atau "1" => Aktif, jika 0 atau "0" => NonAktif
 
                             if (value == 1) {
-                                return '<span class="badge bg-success">Aktif</span>';
+                                return `<a href="updateuser?token=${rowData.update_token_aktif}" 
+                                title="Klik untuk menonaktifkan" 
+                                onclick="return confirm('Apakah Anda yakin ingin menonaktifkan user ini?')">
+                                    <span class="badge bg-success">Aktif</span>
+                                </a>`;
                             } else {
-                                return '<span class="badge bg-danger">NonAktif</span>';
+                                return `<a href="updateuser?token=${rowData.update_token_aktif}" 
+                                title="Klik untuk mengaktifkan" 
+                                onclick="return confirm('Apakah Anda yakin ingin mengaktifkan user ini?')">
+                                    <span class="badge bg-danger">NonAktif</span>
+                                </a>`;
                             }
                         },
                         headerFilter: 'list',
                         headerFilterParams: {
-                            values: [' ', 'Aktif', 'NonAktif']
+                            values: {
+                                '': 'Semua',
+                                '1': 'Aktif',
+                                '0': 'Non Aktif'
+                            }
                         },
                         width: 130,
                         hozAlign: 'center',
@@ -533,23 +689,123 @@
                         title: 'Joined',
                         field: 'created_at',
                         sorter: 'date',
-                        width: 130
+                        width: 130,
+                        formatter: 'textarea'
                     },
                     {
                         title: 'Actions',
                         field: 'id',
                         hozAlign: 'center',
-                        width: 180,
+                        width: 195,
                         formatter: function(cell) {
                             const rowData = cell.getRow().getData();
+                            const editBtn = `
+                                <button type="button" class="btn btn-sm btn-success mb-1" onclick="openEditUserModal('${rowData.id}')">
+                                    <i class="bi bi-pencil-square"></i> Edit Nama &amp; NIP
+                                </button><br>
+                            `;
 
-                            return `
-                    <a href="updateuser?token=${rowData.update_token}" class="btn btn-sm btn-primary">Update</a>
-                    <a href="deleteuser/${rowData.id}" class="btn btn-sm btn-danger">Delete</a>
-                `;
+                            if (rowData.groupuser == 'skpdkab') {
+                                return `
+                                    <a href="updateuser?token=${rowData.update_token_passuser}" class="btn btn-sm btn-warning">Update Password</a><br>
+                                `;
+                            }
+                            if (rowData.groupuser == 'Adminadbang' || rowData.groupuser == 'superadmin') {
+                                return `
+                                    ${editBtn}
+                                    <a href="updateuser?token=${rowData.update_token_groupuser}" class="btn btn-sm btn-primary mb-1">Update Role</a><br>
+                                    <a href="updateuser?token=${rowData.update_token_opduser}" class="btn btn-sm btn-info mb-1">Update OPD</a><br>
+                                    <a href="updateuser?token=${rowData.update_token_passuser}" class="btn btn-sm btn-warning mb-1">Update Password</a><br>
+                                    <a href="updateuser?token=${rowData.update_token_hapus}" class="btn btn-sm btn-danger">Delete</a>
+                                `;
+                            }
+                            return editBtn;
                         }
                     }
                 ],
+            });
+
+            // Fungsi simpan perubahan Nama & NIP via AJAX POST
+            editForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                hideModalAlert();
+
+                const id = document.getElementById('edit-user-id').value.trim();
+                const token = document.getElementById('edit-token').value.trim();
+                const nama = document.getElementById('edit-nama').value.trim();
+                const nipRaw = document.getElementById('edit-nip').value.trim();
+                const nipClean = (nipRaw === '' || nipRaw === '-') ? '-' : nipRaw;
+
+                if (!id) {
+                    showModalAlert('danger', 'ID user tidak valid.');
+                    return;
+                }
+                if (!nama) {
+                    showModalAlert('danger', 'Nama lengkap wajib diisi.');
+                    return;
+                }
+
+                btnSaveUser.disabled = true;
+                const originalBtnHtml = btnSaveUser.innerHTML;
+                btnSaveUser.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Menyimpan...';
+
+                try {
+                    const formData = new URLSearchParams();
+                    formData.append('id', id);
+                    formData.append('token', token);
+                    formData.append('nama', nama);
+                    formData.append('nip', nipRaw);
+
+                    if (csrfName && csrfHash) {
+                        formData.append(csrfName, csrfHash);
+                    }
+
+                    const headers = {
+                        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                        'X-Requested-With': 'XMLHttpRequest'
+                    };
+                    if (csrfHash) {
+                        headers['X-CSRF-TOKEN'] = csrfHash;
+                    }
+
+                    const response = await fetch("<?= base_url(esc($wilayah) . '/' . esc($groupuser) . '/updateuser/simpan-profil-nip') ?>", {
+                        method: 'POST',
+                        headers: headers,
+                        body: formData.toString()
+                    });
+
+                    const result = await response.json().catch(() => ({}));
+
+                    // Perbarui CSRF token jika dikembalikan oleh server
+                    if (result.csrfName || result.csrfHash) {
+                        updateCsrfToken(result.csrfName, result.csrfHash);
+                    }
+
+                    if (!response.ok || result.status === false) {
+                        throw new Error(result.message || 'Gagal menyimpan perubahan data user.');
+                    }
+
+                    const updatedNama = result.data?.nama ?? nama;
+                    const updatedNip = result.data?.nip ?? nipClean;
+
+                    if (selectedRow) {
+                        selectedRow.update({
+                            nama: updatedNama,
+                            nip: updatedNip
+                        });
+                    }
+
+                    editModal.hide();
+                    showPageAlert(
+                        'success',
+                        result.message || `Data <strong>${escapeHtml(updatedNama)}</strong> (NIP: ${escapeHtml(updatedNip)}) berhasil disimpan.`
+                    );
+                } catch (err) {
+                    showModalAlert('danger', err.message || 'Terjadi kesalahan saat menyimpan data.');
+                } finally {
+                    btnSaveUser.disabled = false;
+                    btnSaveUser.innerHTML = originalBtnHtml;
+                }
             });
 
             document.getElementById('table-filter').addEventListener('input', (e) => {
@@ -557,12 +813,17 @@
                 if (value) {
                     table.setFilter([
                         [{
-                                field: 'name',
+                                field: 'nama',
                                 type: 'like',
                                 value: value
                             },
                             {
-                                field: 'email',
+                                field: 'sub_unit',
+                                type: 'like',
+                                value: value
+                            },
+                            {
+                                field: 'nip',
                                 type: 'like',
                                 value: value
                             },
@@ -576,9 +837,6 @@
             document
                 .getElementById('export-csv')
                 .addEventListener('click', () => table.download('csv', 'users.csv'));
-            document
-                .getElementById('export-json')
-                .addEventListener('click', () => table.download('json', 'users.json'));
             document
                 .getElementById('print-table')
                 .addEventListener('click', () => table.print(false, true));

@@ -70,7 +70,8 @@
             <div id="printArea" class="card shadow-sm">
                 <div class="card-header bg-white border-bottom-0 pt-3 d-flex justify-content-between align-items-center">
                     <h3 class="card-title text-semibold mb-0">
-                        <i class="fas fa-sitemap text-primary me-2 print-hide"></i>Rincian Hierarki Rekapitulasi Anggaran & SRO
+                        <i class="fas fa-sitemap text-primary me-2 print-hide"></i>Rincian Hierarki Struktur Data APBD
+                        <?= $nama_opd ?>
                     </h3>
                     <div class="card-tools print-hide">
                         <button type="button" class="btn btn-tool btn-sm btn-outline-secondary" onclick="toggleAllRows(true)">
@@ -80,6 +81,9 @@
                             <i class="fas fa-angle-double-up"></i> Collapse Semua
                         </button>
                     </div>
+                </div>
+                <div class="card-header bg-warning py-3">
+                    Periode Aktif, Data Bulan: <?= $bulan ?> per-tanggal: <?= date('d-m-Y', strtotime($tglapbdaktif['tanggal'])) ?>
                 </div>
                 <div class="mb-3">
                     <?php if (session()->getFlashdata('success')): ?>

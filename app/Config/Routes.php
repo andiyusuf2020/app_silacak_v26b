@@ -592,6 +592,7 @@ $routes->group('lampungselatan/Adminadbang', ['filter' => 'role:Adminadbang'], f
     $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
     $routes->post('anggaran-kas/store', 'KablamselController\AdminAdbangController::storeangkas_ajax');
     $routes->get('anggaran-kas/export-pdf', 'KablamselController\AdminAdbangController::exportPdfAnggaranKas');
     $routes->get('anggaran-kas/export-pdf-admin', 'KablamselController\AdminAdbangController::exportPdfLaporanAngkasAdmin');

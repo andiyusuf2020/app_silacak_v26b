@@ -183,7 +183,89 @@ class UserController extends BaseController
         // } else {
         //     return view('KabtanggamusViews/Adminadbang/listusersuperadmin', $data);
         // }
-        return view('KabtanggamusViews/Adminadbang/listusersuperadmin', $data);
+        return view('KabtanggamusViews/Adminadbang/listusersuperadminX', $data);
+    }
+    public function simpanProfilNip()
+    {
+        if (! $this->request->isAJAX()) {
+            return $this->response->setStatusCode(405)->setJSON([
+                'status'  => false,
+                'message' => 'Metode permintaan tidak diizinkan.',
+            ]);
+        }
+
+        // Cek hak akses / session bila diperlukan
+        $groupuser = session()->get('groupuser');
+        if (! in_array($groupuser, ['superadmin', 'Adminadbang'], true)) {
+            return $this->response->setStatusCode(403)->setJSON([
+                'status'   => false,
+                'message'  => 'Anda tidak memiliki akses untuk mengubah data ini.',
+                'csrfName' => csrf_token(),
+                'csrfHash' => csrf_hash(),
+            ]);
+        }
+
+        $rules = [
+            'id'   => 'required|integer',
+            'nama' => 'required|min_length[2]|max_length[150]',
+            'nip'  => 'permit_empty|max_length[30]',
+        ];
+
+        if (! $this->validate($rules)) {
+            return $this->response->setStatusCode(422)->setJSON([
+                'status'   => false,
+                'message'  => implode(' ', $this->validator->getErrors()),
+                'csrfName' => csrf_token(),
+                'csrfHash' => csrf_hash(),
+            ]);
+        }
+
+        $id   = (int) $this->request->getPost('id');
+        $nama = trim((string) $this->request->getPost('nama'));
+        $nip  = trim((string) $this->request->getPost('nip'));
+
+        // Jika kosong atau '-', simpan null atau '-' sesuai kebutuhan kolom DB Anda
+        $nipDb = ($nip === '' || $nip === '-') ? null : $nip;
+
+        $db = \Config\Database::connect();
+        // Ganti 'users' dengan nama tabel user Anda jika berbeda
+        $builder = $db->table('users');
+
+        $existing = $builder->where('id', $id)->get()->getRowArray();
+        if (! $existing) {
+            return $this->response->setStatusCode(404)->setJSON([
+                'status'   => false,
+                'message'  => 'Data user tidak ditemukan.',
+                'csrfName' => csrf_token(),
+                'csrfHash' => csrf_hash(),
+            ]);
+        }
+
+        $updated = $builder->where('id', $id)->update([
+            'nama' => $nama,
+            'nip'  => $nipDb,
+        ]);
+
+        if (! $updated) {
+            return $this->response->setStatusCode(500)->setJSON([
+                'status'   => false,
+                'message'  => 'Gagal menyimpan perubahan ke database.',
+                'csrfName' => csrf_token(),
+                'csrfHash' => csrf_hash(),
+            ]);
+        }
+
+        return $this->response->setJSON([
+            'status'   => true,
+            'message'  => 'Nama dan NIP user berhasil diperbarui.',
+            'data'     => [
+                'id'   => $id,
+                'nama' => $nama,
+                'nip'  => $nipDb ?? '-',
+            ],
+            'csrfName' => csrf_token(),
+            'csrfHash' => csrf_hash(),
+        ]);
     }
     public function updateuser()
     {
