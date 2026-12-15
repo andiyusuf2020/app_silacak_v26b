@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
@@ -42,11 +42,11 @@
                     <path d="m21 21-4.35-4.35"></path>
                 </svg>
             </a> -->
-            <div class="hamburger" id="hamburger">
+            <button type="button" class="hamburger" id="hamburger" aria-label="Buka navigasi" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
         </div>
         <ul class="nav-links-mobile" id="navLinksMobile">
             <li><a href="<?= base_url() ?>" class="active">Home</a></li>

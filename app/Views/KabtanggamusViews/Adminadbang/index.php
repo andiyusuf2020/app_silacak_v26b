@@ -1,114 +1,85 @@
 <?= $this->extend('template/layout') ?>
-<?= $this->section('content') ?>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
 
+<?= $this->section('styles') ?>
 <style>
-    .table-custom th {
-        background-color: #f1f3f5;
-        text-align: center;
-        vertical-align: middle;
-    }
-
-    .badge-pendapatan {
-        background-color: #198754;
-    }
-
-    .badge-belanja {
-        background-color: #dc3545;
-    }
-
     .chart-container {
         position: relative;
-        height: 320px;
         width: 100%;
+        height: 320px;
+    }
+
+    @media (max-width: 575.98px) {
+        .chart-container {
+            height: 260px;
+        }
     }
 </style>
-<div class="app-wrapper">
-    <main class="app-main p-4">
-        <div class="container-fluid">
+<?= $this->endSection() ?>
 
-
-
-            <!-- SECTION: GRAFIK REALISASI GABUNGAN (PENDAPATAN VS BELANJA) -->
-            <div class="card card-outline card-info shadow-sm mb-4">
-                <div class="card-header border-0 d-flex justify-content-between align-items-center">
-                    <h5 class="card-title fw-bold text-info mb-0">
-                        <i class="bi bi-graph-up me-2"></i>Grafik Perbandingan Realisasi Pendapatan vs Belanja (%) Tahun <?= esc($tahunSelected) ?>
-                    </h5>
-                </div>
-                <div class="card-body">
-                    <div class="chart-container">
-                        <canvas id="chartRealisasiCombined"></canvas>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SECTION 1: GRAFIK RINGKASAN CHART.JS -->
-            <div class="row mb-4">
-                <div class="col-12">
-                    <div class="card shadow-sm border-0">
-                        <div class="card-header bg-transparent py-3">
-                            <h3 class="card-title fw-bold text-dark m-0">
-                                <i class="bi bi-bar-chart-fill me-2 text-primary"></i>Top 10 Capaian Realisasi Anggaran SKPD <?= session()->get('namawilayah') ?>
-                            </h3>
-                        </div>
-                        <div class="card-body">
-                            <div style="height: 320px; position: relative;">
-                                <canvas id="skpdSummaryChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
+<?= $this->section('content') ?>
+<div class="container-fluid py-3">
+    <div class="card mb-4">
+        <div class="card-header">
+            <h2 class="h5 card-title mb-0">
+                <i class="bi bi-graph-up me-2" aria-hidden="true"></i>
+                Grafik Pendapatan dan Belanja <?= esc($tahunSelected) ?>
+            </h2>
         </div>
-    </main>
+        <div class="card-body">
+            <div class="chart-container">
+                <canvas id="chartRealisasiCombined" aria-label="Grafik realisasi pendapatan dan belanja bulanan"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h2 class="h5 card-title mb-0">
+                <i class="bi bi-bar-chart-fill me-2 text-primary" aria-hidden="true"></i>
+                10 Capaian Realisasi Anggaran SKPD <?= esc(session()->get('namawilayah')) ?>
+            </h2>
+        </div>
+        <div class="card-body">
+            <div id="skpd-chart-error" class="alert alert-warning d-none" role="alert"></div>
+            <div class="chart-container">
+                <canvas id="skpdSummaryChart" aria-label="Grafik capaian realisasi anggaran SKPD"></canvas>
+            </div>
+        </div>
+    </div>
 </div>
+<?= $this->endSection() ?>
 
-
-<!-- Scripts -->
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/admin-lte@4.0.0-beta2/dist/js/adminlte.min.js"></script> -->
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<?= $this->section('scripts') ?>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <script>
-    $(document).ready(function() {
-
-        // ==========================================
-        // 1. INITIALIZE COMBINED CHART (PENDAPATAN VS BELANJA)
-        // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
         const monthLabels = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-        const ctxCombined = document.getElementById('chartRealisasiCombined').getContext('2d');
-
-        const chartCombined = new Chart(ctxCombined, {
+        const combinedCanvas = document.getElementById('chartRealisasiCombined');
+        const chartCombined = new Chart(combinedCanvas, {
             type: 'line',
             data: {
                 labels: monthLabels,
                 datasets: [{
                         label: 'Realisasi Pendapatan (%)',
-                        data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                        data: Array(12).fill(0),
                         borderColor: '#198754',
                         backgroundColor: 'rgba(25, 135, 84, 0.1)',
                         borderWidth: 3,
                         fill: true,
                         tension: 0.3,
-                        pointRadius: 5,
-                        pointHoverRadius: 7
+                        pointRadius: 4,
+                        pointHoverRadius: 6
                     },
                     {
                         label: 'Realisasi Belanja (%)',
-                        data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+                        data: Array(12).fill(0),
                         borderColor: '#dc3545',
                         backgroundColor: 'rgba(220, 53, 69, 0.1)',
                         borderWidth: 3,
                         fill: true,
                         tension: 0.3,
-                        pointRadius: 5,
-                        pointHoverRadius: 7
+                        pointRadius: 4,
+                        pointHoverRadius: 6
                     }
                 ]
             },
@@ -117,18 +88,11 @@
                 maintainAspectRatio: false,
                 plugins: {
                     legend: {
-                        position: 'top',
-                        labels: {
-                            font: {
-                                weight: 'bold'
-                            }
-                        }
+                        position: 'top'
                     },
                     tooltip: {
                         callbacks: {
-                            label: function(context) {
-                                return context.dataset.label + ': ' + context.parsed.y + '%';
-                            }
+                            label: context => `${context.dataset.label}: ${context.parsed.y}%`
                         }
                     }
                 },
@@ -140,7 +104,7 @@
                             text: 'Persentase (%)'
                         },
                         ticks: {
-                            callback: value => value + '%'
+                            callback: value => `${value}%`
                         }
                     },
                     x: {
@@ -153,43 +117,45 @@
             }
         });
 
-        // Helper Update Data Chart
-        function updateCombinedChart(data) {
-            if (data.pendapatan) {
-                chartCombined.data.datasets[0].data = data.pendapatan;
+        const initialTrend = <?= json_encode($trenBulanan, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
+        if (initialTrend && typeof initialTrend === 'object') {
+            if (Array.isArray(initialTrend.pendapatan)) {
+                chartCombined.data.datasets[0].data = initialTrend.pendapatan;
             }
-            if (data.belanja) {
-                chartCombined.data.datasets[1].data = data.belanja;
+            if (Array.isArray(initialTrend.belanja)) {
+                chartCombined.data.datasets[1].data = initialTrend.belanja;
             }
             chartCombined.update();
         }
 
-        // Load data awal grafik dari PHP
-        const initialTren = <?= json_encode($trenBulanan) ?>;
-        updateCombinedChart(initialTren);
-        // 1. Inisialisasi Chart.js Ringkasan Anggaran
-        fetch('<?= base_url('' . $wilayah . '/' . $groupuser . '/getChartDataOpdRangking') ?>')
-            .then(response => response.json())
+        const chartError = document.getElementById('skpd-chart-error');
+        fetch('<?= base_url(esc($wilayah) . '/' . esc($groupuser) . '/getChartDataOpdRangking') ?>')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`Permintaan data grafik gagal (${response.status}).`);
+                }
+                return response.json();
+            })
             .then(data => {
-                const labels = data.map(item => item.NAMA_UNIT_SKPD);
-                const CapaianAnggaran = data.map(item => item.persen_capaian_anggaran);
-                const CapaianSRO = data.map(item => item.persen_capaian_sro);
+                if (!Array.isArray(data)) {
+                    throw new TypeError('Format data grafik SKPD tidak valid.');
+                }
 
-                const ctx = document.getElementById('skpdSummaryChart').getContext('2d');
-                new Chart(ctx, {
+                const canvas = document.getElementById('skpdSummaryChart');
+                new Chart(canvas, {
                     type: 'bar',
                     data: {
-                        labels: labels,
+                        labels: data.map(item => item.NAMA_UNIT_SKPD),
                         datasets: [{
                                 label: 'Capaian Anggaran (%)',
-                                data: CapaianAnggaran,
+                                data: data.map(item => item.persen_capaian_anggaran),
                                 backgroundColor: 'rgba(13, 110, 253, 0.7)',
                                 borderColor: 'rgba(13, 110, 253, 1)',
                                 borderWidth: 1
                             },
                             {
                                 label: 'Capaian Sub Rincian Objek (%)',
-                                data: CapaianSRO,
+                                data: data.map(item => item.persen_capaian_sro),
                                 backgroundColor: 'rgba(25, 135, 84, 0.7)',
                                 borderColor: 'rgba(25, 135, 84, 1)',
                                 borderWidth: 1
@@ -202,16 +168,18 @@
                         scales: {
                             y: {
                                 ticks: {
-                                    callback: function(value) {
-                                        return value + '%';
-                                    }
+                                    callback: value => `${value}%`
                                 }
                             }
                         }
                     }
                 });
+            })
+            .catch(error => {
+                console.error('Gagal memuat grafik capaian SKPD:', error);
+                chartError.textContent = 'Data grafik capaian SKPD belum dapat dimuat. Silakan muat ulang halaman.';
+                chartError.classList.remove('d-none');
             });
-
     });
 </script>
 <?= $this->endSection() ?>

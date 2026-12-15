@@ -1113,3 +1113,355 @@ footer {
 		gap: 40px;
 	}
 }
+
+/* Shared refinements for the SILACAK and SiTAPIS public dashboards. */
+:root {
+	--dashboard-accent: #69d9c0;
+	--dashboard-accent-soft: rgba(105, 217, 192, 0.12);
+	--dashboard-surface: rgba(255, 255, 255, 0.045);
+	--dashboard-border: rgba(211, 228, 245, 0.12);
+}
+
+html {
+	scroll-behavior: smooth;
+	scroll-padding-top: 5.5rem;
+}
+
+body {
+	background: #0b1220;
+	color: #e8eef7;
+}
+
+nav {
+	padding: 16px clamp(18px, 4vw, 50px);
+	background: rgba(11, 18, 32, 0.88);
+	border-bottom-color: var(--dashboard-border);
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16);
+}
+
+nav.scrolled {
+	padding-block: 12px;
+	background: rgba(11, 18, 32, 0.96);
+}
+
+.logo-icon,
+.stat-icon,
+.info-icon,
+.contact-icon {
+	background: linear-gradient(135deg, #72dfc7, #50a9d8);
+	box-shadow: 0 8px 24px rgba(80, 196, 174, 0.16);
+}
+
+.logo-icon svg {
+	fill: #0b1220;
+}
+
+.logo-text,
+.hero-text h1,
+.section-title,
+.stat-value,
+.contact-info h3 {
+	background-image: linear-gradient(120deg, #f8fbff 12%, #8de5d1 92%);
+}
+
+.hero {
+	min-height: min(100vh, 900px);
+	padding-top: 76px;
+	background:
+		radial-gradient(ellipse at 74% 32%, rgba(52, 126, 147, 0.18), transparent 35%),
+		linear-gradient(135deg, #0b1220 0%, #111d30 58%, #0c1726 100%);
+}
+
+.hero-content {
+	width: 100%;
+	gap: clamp(32px, 5vw, 72px);
+	padding-inline: clamp(20px, 5vw, 72px);
+}
+
+.hero-text h1 {
+	font-size: clamp(2.6rem, 5.5vw, 4.75rem);
+	letter-spacing: -0.045em;
+}
+
+.hero-text p {
+	max-width: 58ch;
+	color: #bac6d6;
+}
+
+.cta-button {
+	padding: 13px 28px;
+	border-radius: 12px;
+	background: linear-gradient(135deg, #168f7e, #267eaa);
+	box-shadow: 0 10px 24px rgba(22, 143, 126, 0.22);
+}
+
+.cta-button:hover {
+	background: linear-gradient(135deg, #1ba68f, #2d91bd);
+	box-shadow: 0 14px 28px rgba(22, 143, 126, 0.28);
+}
+
+.dashboard-section,
+.analytics-section,
+.contact-section {
+	background: #0d1625;
+}
+
+.reports-section {
+	background:
+		radial-gradient(ellipse at 18% 20%, rgba(39, 130, 130, 0.12), transparent 45%),
+		linear-gradient(135deg, #101c2e, #0d1625);
+}
+
+.dashboard-section,
+.analytics-section,
+.reports-section,
+.contact-section {
+	padding-block: clamp(52px, 7vw, 88px);
+}
+
+.dashboard-container {
+	width: min(100%, 1400px);
+}
+
+.section-title {
+	margin-bottom: clamp(26px, 4vw, 42px);
+	font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+	font-weight: 700;
+	letter-spacing: -0.035em;
+}
+
+.stats-grid {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+	gap: 18px;
+}
+
+.stat-card,
+.chart-card,
+.metric-item,
+.info-card,
+.contact-form,
+.contact-item {
+	border: 1px solid var(--dashboard-border);
+	border-radius: 18px;
+	background: var(--dashboard-surface);
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+	backdrop-filter: blur(12px);
+}
+
+.stat-card {
+	padding: clamp(20px, 2.5vw, 28px);
+}
+
+.stat-card:hover,
+.info-card:hover {
+	transform: translateY(-4px);
+	border-color: rgba(105, 217, 192, 0.34);
+	background: rgba(255, 255, 255, 0.065);
+}
+
+.stat-card::before {
+	background: linear-gradient(90deg, transparent, var(--dashboard-accent), transparent);
+	opacity: 0.5;
+}
+
+.stat-icon,
+.info-icon {
+	color: #0b1220;
+}
+
+.stat-title,
+.metric-label {
+	color: #b6c3d3;
+}
+
+.stat-value,
+.metric-value,
+.info-value {
+	color: var(--dashboard-accent);
+}
+
+.stat-description {
+	color: #91a0b3;
+}
+
+.charts-grid {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+	gap: 18px;
+}
+
+.chart-card {
+	min-height: 360px;
+	padding: clamp(18px, 2.5vw, 28px);
+}
+
+.chart-title {
+	font-size: clamp(1rem, 1.8vw, 1.2rem);
+}
+
+.chart-option {
+	border-radius: 999px;
+}
+
+.chart-option:hover,
+.chart-option.active {
+	border-color: rgba(105, 217, 192, 0.32);
+	background: var(--dashboard-accent-soft);
+	color: var(--dashboard-accent);
+}
+
+.bar {
+	max-width: 34px;
+	background: linear-gradient(180deg, #70ddc3 0%, #398fb2 100%);
+}
+
+.bar-label {
+	color: #a4b1c1;
+}
+
+.bar-value {
+	color: var(--dashboard-accent);
+}
+
+.metric-item {
+	padding: 22px 16px;
+}
+
+.metric-item:hover {
+	border-color: rgba(105, 217, 192, 0.32);
+	background: rgba(255, 255, 255, 0.065);
+}
+
+.info-grid {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+	gap: 18px;
+}
+
+.info-card {
+	padding: 26px 22px;
+}
+
+.info-title {
+	color: #e8eef7;
+}
+
+.contact-grid {
+	gap: clamp(28px, 5vw, 60px);
+}
+
+.contact-item {
+	cursor: default;
+}
+
+.contact-item:hover {
+	border-color: rgba(105, 217, 192, 0.32);
+	background: rgba(255, 255, 255, 0.065);
+}
+
+.contact-details h4 {
+	color: #e8eef7;
+}
+
+.contact-details p,
+.copyright,
+.copyright a {
+	color: #91a0b3;
+}
+
+footer {
+	padding: 28px 20px;
+	border-top-color: var(--dashboard-border);
+	background: #0b1220;
+}
+
+.nav-links-mobile {
+	background: rgba(11, 18, 32, 0.98);
+	border-bottom-color: var(--dashboard-border);
+}
+
+.hamburger {
+	padding: 4px;
+	border: 0;
+	background: transparent;
+}
+
+.hamburger:focus-visible,
+a:focus-visible,
+button:focus-visible {
+	outline: 3px solid var(--dashboard-accent);
+	outline-offset: 3px;
+}
+
+.nav-links-mobile a:hover,
+.nav-links-mobile a.active {
+	border-left-color: var(--dashboard-accent);
+	background: var(--dashboard-accent-soft);
+	color: var(--dashboard-accent);
+}
+
+@keyframes slideUp {
+	from {
+		transform: scaleY(0);
+		transform-origin: bottom;
+	}
+
+	to {
+		transform: scaleY(1);
+		transform-origin: bottom;
+	}
+}
+
+@media (max-width: 768px) {
+	.hero {
+		min-height: auto;
+		padding-bottom: 48px;
+	}
+
+	.hero-content {
+		gap: 24px;
+	}
+
+	.hero-text {
+		padding-top: 110px;
+	}
+
+	.hero-visual {
+		max-width: 520px;
+		margin-inline: auto;
+	}
+
+	.city-container {
+		height: 280px;
+	}
+
+	.stats-grid {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+	}
+
+	.chart-header {
+		align-items: flex-start;
+		gap: 16px;
+		flex-direction: column;
+	}
+
+	.bar-chart {
+		gap: 6px;
+	}
+
+	.bar {
+		max-width: 24px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

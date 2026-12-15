@@ -6,6 +6,48 @@
 use App\Models\DataApbdModel\RealApbdModel;
 
 $this->realapbd = new RealApbdModel();
+$dataopd = $dataopd ?? [];
+$capaianBySubKegiatan = [];
+$rasioKeseluruhan = [];
+
+if ($dataopd !== []) {
+    $sample = $dataopd[0];
+    $detailRasio = $this->realapbd
+        ->select('KODE_SUB_GIAT')
+        ->select('(TOTAL_REALISASI / TOTAL_ANGGARAN) as isi', false)
+        ->where('TAHUN', $sample['TAHUN'])
+        ->where('BULAN', $sample['BULAN'])
+        ->where('NAMA_UNIT_SKPD', $sample['NAMA_UNIT_SKPD'])
+        ->where('CREATE_AT', $sample['CREATE_AT'])
+        ->where('(format((TOTAL_REALISASI / TOTAL_ANGGARAN),2)) >', 0.01)
+        ->where('TOTAL_REALISASI<>', 0)
+        ->get()
+        ->getResultArray();
+
+    $rasioPerSubKegiatan = [];
+    foreach ($detailRasio as $row) {
+        $kodeSubKegiatan = (string) $row['KODE_SUB_GIAT'];
+        $rasio = (float) $row['isi'];
+        $rasioPerSubKegiatan[$kodeSubKegiatan][] = $rasio;
+        $rasioKeseluruhan[] = $rasio;
+    }
+
+    foreach ($rasioPerSubKegiatan as $kodeSubKegiatan => $rasioList) {
+        $jumlahRasio = count($rasioList);
+        $capaianProduk = array_product(array_map(static fn ($rasio) => 1 + $rasio, $rasioList));
+        $realisasiProduk = array_product($rasioList);
+        $capaianBySubKegiatan[$kodeSubKegiatan] = [
+            'capaian' => (pow($capaianProduk, 1 / $jumlahRasio) - 1) * 100,
+            'realisasi' => pow($realisasiProduk, 1 / $jumlahRasio) * 100,
+        ];
+    }
+
+    $croopdTotal = $rasioKeseluruhan === []
+        ? 0
+        : pow(array_product($rasioKeseluruhan), 1 / count($rasioKeseluruhan)) * 100;
+} else {
+    $croopdTotal = 0;
+}
 
 ?>
 <!--begin::Container-->
@@ -14,21 +56,20 @@ $this->realapbd = new RealApbdModel();
     <div class="row">
         <div class="card mb-4">
             <div class="card-header">
-                <a href="<?= hash_url('adminprov/apbdopd/', [
+                <a class="btn btn-outline-primary mb-2" href="<?= hash_url('adminprov/apbdopd/', [
                                 'hal' => 'cetakrekap',
                                 'action' => 'opd',
                                 'kdSU' => $nama_opd,
                                 // 'kdU' => $value['kd_urusan']
                             ]);
-                            ?>" target='blank'>
-                    <button type="button" class="btn btn-outline-primary mb-2">Cetak LRFK <?= esc($nama_opd) ?></button>
-                </a><br>
-                <h3>Data Realisasi Anggaran per-Sub Kegiatan Perangkat Daerah : <?= esc($nama_opd) ?> </h3>
-                <br>
+                            ?>" target="_blank" rel="noopener">
+                    Cetak LRFK <?= esc($nama_opd) ?>
+                </a>
+                <h2 class="h5 mt-2">Realisasi Anggaran per Sub Kegiatan: <?= esc($nama_opd) ?></h2>
                 <button onclick="history.back()" class="btn btn-secondary">Kembali</button>
             </div>
             <!-- /.card-header -->
-            <div class="card-body table-responsive p-0" style="height: 600px;">
+            <div class="card-body table-responsive p-0" style="max-height: 65vh;">
                 <table class="table table-head-fixed table-success table-striped text-wrap">
                     <thead>
                         <tr class="align-middle">
@@ -90,74 +131,31 @@ $this->realapbd = new RealApbdModel();
                                 </td>
                                 <td>
                                     <?php
-                                    $datageomean = $this->realapbd
-                                        ->select('EXP(AVG(LOG(1 + (TOTAL_REALISASI) / (TOTAL_ANGGARAN)))) - 1 as geomean')
-                                        ->where('TAHUN', $value['TAHUN'])
-                                        ->where('BULAN', $value['BULAN'])
-                                        ->where('NAMA_UNIT_SKPD', $value['NAMA_UNIT_SKPD'])
-                                        ->where('KODE_SUB_GIAT', $value['KODE_SUB_GIAT'])
-                                        ->where('CREATE_AT', $value['CREATE_AT'])
-                                        ->where('(format((TOTAL_REALISASI / TOTAL_ANGGARAN),2)) >', 0.01)
-                                        ->where('TOTAL_REALISASI<>', 0)
-                                        ->get()
-                                        ->getResultArray();
-                                    foreach ($datageomean as $i => $row) {
-                                        $dtA = ($row['geomean'] * 100);
-                                        if ($dtA < 50) { ?>
-                                            <span class="badge text-bg-danger"><?= esc(number_format($dtA, 2)) ?>%</span>
-                                        <?php
-                                        } elseif ($dtA >= 50 && $dtA < 75) { ?>
-                                            <span class="badge text-bg-warning"><?= esc(number_format($dtA, 2)) ?>%</span>
-                                        <?php
-                                        } elseif ($dtA >= 75 && $dtA < 90) { ?>
-                                            <span class="badge text-bg-primary"><?= esc(number_format($dtA, 2)) ?>%</span>
-                                        <?php
-                                        } else { ?>
-                                            <span class="badge text-bg-success"><?= esc(number_format($dtA, 2)) ?>%</span>
-                                        <?php }
-                                    }
+                                    $metrikKinerja = $capaianBySubKegiatan[(string) $value['KODE_SUB_GIAT']] ?? null;
+                                    $dtA = $metrikKinerja['capaian'] ?? 0;
+                                    if ($dtA < 50) { ?>
+                                        <span class="badge text-bg-danger"><?= esc(number_format($dtA, 2)) ?>%</span>
+                                    <?php } elseif ($dtA < 75) { ?>
+                                        <span class="badge text-bg-warning"><?= esc(number_format($dtA, 2)) ?>%</span>
+                                    <?php } elseif ($dtA < 90) { ?>
+                                        <span class="badge text-bg-primary"><?= esc(number_format($dtA, 2)) ?>%</span>
+                                    <?php } else { ?>
+                                        <span class="badge text-bg-success"><?= esc(number_format($dtA, 2)) ?>%</span>
+                                    <?php }
 
-
-                                    $datarincireal = $this->realapbd
-                                        ->select('*')
-                                        //  ->select('(format((realisasi / pagu_rincian),2)) as isi')
-                                        // ->select('((realisasi / pagu_rincian)+1) as isi')
-                                        ->select('((TOTAL_REALISASI / TOTAL_ANGGARAN)) as isi')
-                                        ->where('TAHUN', $value['TAHUN'])
-                                        ->where('BULAN', $value['BULAN'])
-                                        ->where('NAMA_UNIT_SKPD', $value['NAMA_UNIT_SKPD'])
-                                        ->where('KODE_SUB_GIAT', $value['KODE_SUB_GIAT'])
-                                        ->where('CREATE_AT', $value['CREATE_AT'])
-                                        ->where('(format((TOTAL_REALISASI / TOTAL_ANGGARAN),2)) >', 0.01)
-                                        ->where('TOTAL_REALISASI<>', 0)
-                                        ->get()
-                                        ->getResultArray();
-                                    $da = $datarincireal;
-                                    $mul = 1;
-                                    foreach ($da as $i => $na)
-                                        $mul = $i == 0 ? $na['isi'] : $mul * $na['isi'];
-                                    if (count($da) == 0) {
-                                        // echo " 0  %";
-                                        $croopd = 0;
-                                    } else {
-                                        $croopd = (pow((float)$mul, 1 / count($da))) * 100;
-                                        // echo esc(number_format($croopd, 2, ".", ","));
+                                    $croopd = $metrikKinerja['realisasi'] ?? null;
+                                    if ($croopd !== null) {
                                         if ($croopd < 50) { ?>
                                             <span class="badge text-bg-danger"><?= esc(number_format($croopd, 2)) ?>%</span>
-                                        <?php
-                                        } elseif ($croopd >= 50 && $croopd < 75) { ?>
+                                        <?php } elseif ($croopd < 75) { ?>
                                             <span class="badge text-bg-warning"><?= esc(number_format($croopd, 2)) ?>%</span>
-                                        <?php
-                                        } elseif ($croopd >= 75 && $croopd < 90) { ?>
+                                        <?php } elseif ($croopd < 90) { ?>
                                             <span class="badge text-bg-primary"><?= esc(number_format($croopd, 2)) ?>%</span>
-                                        <?php
-                                        } else { ?>
+                                        <?php } else { ?>
                                             <span class="badge text-bg-success"><?= esc(number_format($croopd, 2)) ?>%</span>
                                     <?php }
                                     }
-
                                     ?>
-
                                 </td>
                                 <td>
                                     <?php
@@ -220,54 +218,28 @@ $this->realapbd = new RealApbdModel();
                             </th>
                             <th>
                                 <?php
-                                $capaianTotal = ($jumlahRealisasi / $jumlahAnggaran) * 100;
+                                $capaianTotal = $jumlahAnggaran > 0 ? ($jumlahRealisasi / $jumlahAnggaran) * 100 : 0;
                                 echo esc(number_format($capaianTotal, 2)) . '%';
                                 ?>
                             </th>
                             <th>
                                 <?php
-                                $capaianTotalSpj = ($jumlahRealisasiSpj / $jumlahAnggaran) * 100;
+                                $capaianTotalSpj = $jumlahAnggaran > 0 ? ($jumlahRealisasiSpj / $jumlahAnggaran) * 100 : 0;
                                 echo esc(number_format($capaianTotalSpj, 3)) . '%';
                                 ?>
                             </th>
 
                             <th>
-
                                 <?php
-                                $datarincireal2 = $this->realapbd
-                                    ->select('*')
-                                    //  ->select('(format((realisasi / pagu_rincian),2)) as isi')
-                                    // ->select('((realisasi / pagu_rincian)+1) as isi')
-                                    ->select('((TOTAL_REALISASI / TOTAL_ANGGARAN)) as isi')
-                                    ->where('TAHUN', $value['TAHUN'])
-                                    ->where('BULAN', $value['BULAN'])
-                                    ->where('NAMA_UNIT_SKPD', $value['NAMA_UNIT_SKPD'])
-                                    ->where('CREATE_AT', $value['CREATE_AT'])
-                                    ->where('(format((TOTAL_REALISASI / TOTAL_ANGGARAN),2)) >', 0.01)
-                                    ->where('TOTAL_REALISASI<>', 0)
-                                    ->get()
-                                    ->getResultArray();
-                                $da2 = $datarincireal2;
-                                $mul2 = 1;
-                                foreach ($da2 as $i => $na2)
-                                    $mul2 = $i == 0 ? $na2['isi'] : $mul2 * $na2['isi'];
-                                if (count($da2) == 0) {
-                                    // echo " 0  %";
-                                    $croopd2 = 0;
-                                } else {
-                                    $croopd2 = (pow((float)$mul2, 1 / count($da2))) * 100;
-                                    // echo esc(number_format($croopd, 2, ".", ","));
-                                    if ($croopd2 < 50) { ?>
-                                        <span class="badge text-bg-danger"><?= esc(number_format($croopd2, 2)) ?>%</span>
-                                    <?php
-                                    } elseif ($croopd2 >= 50 && $croopd2 < 75) { ?>
-                                        <span class="badge text-bg-warning"><?= esc(number_format($croopd2, 2)) ?>%</span>
-                                    <?php
-                                    } elseif ($croopd2 >= 75 && $croopd2 < 90) { ?>
-                                        <span class="badge text-bg-primary"><?= esc(number_format($croopd2, 2)) ?>%</span>
-                                    <?php
-                                    } else { ?>
-                                        <span class="badge text-bg-success"><?= esc(number_format($croopd2, 2)) ?>%</span>
+                                if ($rasioKeseluruhan !== []) {
+                                    if ($croopdTotal < 50) { ?>
+                                        <span class="badge text-bg-danger"><?= esc(number_format($croopdTotal, 2)) ?>%</span>
+                                    <?php } elseif ($croopdTotal < 75) { ?>
+                                        <span class="badge text-bg-warning"><?= esc(number_format($croopdTotal, 2)) ?>%</span>
+                                    <?php } elseif ($croopdTotal < 90) { ?>
+                                        <span class="badge text-bg-primary"><?= esc(number_format($croopdTotal, 2)) ?>%</span>
+                                    <?php } else { ?>
+                                        <span class="badge text-bg-success"><?= esc(number_format($croopdTotal, 2)) ?>%</span>
                                 <?php }
                                 }
                                 ?>

@@ -145,7 +145,6 @@ class UserController extends BaseController
             'tglapbdaktif' => $tgl
         ];
         // echo dd($data);
-        // Hanya enkripsi 'id' dan 'name'
         $users = array_map(function ($user) {
             $user['update_token_groupuser'] = CryptoUrl::encrypt([
                 'id'   => $user['id'],
@@ -171,18 +170,10 @@ class UserController extends BaseController
             $user['groupuser'] =  session()->get('groupuser');
             return $user;
         }, $data['listuser2']);
-        // echo dd($users);
-        $datauserx = json_encode($users);
-        $data['datajson'] = preg_replace('/"([^"]+)"\s*:/', '$1:', $datauserx);
-        // echo dd($data['groupuser'] . '//' . $data['wilayah'] . '//' . $data['groupmenu']);
-        // return view('user/listusersuperadmin', $data);
-        // echo dd($data['datajson']);
-        // if ($data['groupuser'] == 'superadmin') {
-        //     // echo dd('masuk');
-        //     return redirect()->to(base_url('' . $data['wilayah'] . '/' . $data['groupuser'] . '/daftaruser'));
-        // } else {
-        //     return view('KabtanggamusViews/Adminadbang/listusersuperadmin', $data);
-        // }
+        $data['datajson'] = json_encode(
+            $users,
+            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_THROW_ON_ERROR
+        );
         return view('KabtanggamusViews/Adminadbang/listusersuperadminX', $data);
     }
     public function simpanProfilNip()

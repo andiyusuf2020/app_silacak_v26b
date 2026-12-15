@@ -1,15 +1,17 @@
 <!-- DEBUG-VIEW START 1 APPPATH/Views/home/home.php -->
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <!-- head -->
 
 <head>
 
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <title>SiTAPIS Pemerintah Provinsi Lampung</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="<?php echo base_url(); ?>/favicon.ico" type="image/gif">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
     <link rel="stylesheet" type="text/css" href="<?php echo base_url('cssportal'); ?>/custom4.css" media="all">
+    <link rel="stylesheet" href="<?php echo base_url('assets/css'); ?>/portal-modern.css">
     <style>
         #intro-video-container .caption h2 {
             margin-top: -35px
@@ -158,7 +160,7 @@
     </style>
 </head>
 
-<body>
+<body class="portal-home">
 
     <!-- Content
 	============================================= -->
@@ -166,7 +168,7 @@
         <div class="row justify-content-md-center">
             <div class="col-md-6 col-sm-12 text-center">
                 <div role="alert">
-                    <img class="img-fluid" style="max-height: 200px;" src="<?php echo base_url('cssportal/img_home'); ?>/lampung.png" alt data-pagespeed-url-hash="2410369107" onload="pagespeed.CriticalImages.checkImageForCriticality(this);">
+                    <img class="img-fluid" style="max-height: 200px;" src="<?php echo base_url('cssportal/img_home'); ?>/lampung.png" alt="Logo Provinsi Lampung">
 
                 </div>
             </div>
@@ -176,7 +178,7 @@
             <div class="col-md-6 col-sm-12 text-center">
                 <div role="alert">
                     <a class="alert-link" href="#">
-                        <img class="img-fluid" style="max-height: 200px;" src="<?php echo base_url('cssportal/img_home'); ?>/gub_rmd2.png" alt data-pagespeed-url-hash="2622387745" onload="pagespeed.CriticalImages.checkImageForCriticality(this);">
+                        <img class="img-fluid" style="max-height: 200px;" src="<?php echo base_url('cssportal/img_home'); ?>/gub_rmd2.png" alt="Gubernur Lampung">
 
                     </a>
                 </div>
@@ -184,7 +186,7 @@
             <div class="col-md-6 col-sm-12 text-center">
                 <div role="alert">
                     <a class="alert-link" href="#">
-                        <img class="img-fluid" style="max-height: 200px;" src="<?php echo base_url('cssportal/img_home'); ?>/wagubJihan.png" alt data-pagespeed-url-hash="2410369107" onload="pagespeed.CriticalImages.checkImageForCriticality(this);">
+                        <img class="img-fluid" style="max-height: 200px;" src="<?php echo base_url('cssportal/img_home'); ?>/wagubJihan.png" alt="Wakil Gubernur Lampung">
 
                     </a>
                 </div>
@@ -192,8 +194,8 @@
         </div>
         <div class="row justify-content-md-center">
             <div class="col-md-6 col-sm-12 text-center">
-                <div role="alert">
-                    <img class="img-fluid" style="max-height: 200px;" src="<?php echo base_url('cssportal/img_home'); ?>/sitapis-kab.png" alt data-pagespeed-url-hash="2410369107" onload="pagespeed.CriticalImages.checkImageForCriticality(this);">
+                <div>
+                    <img class="img-fluid" style="max-height: 100px;" src="<?php echo base_url('cssportal/img_home'); ?>/sitapis-kab.png" alt="Logo SiTAPIS-KAB">
 
                 </div>
             </div>
@@ -201,24 +203,21 @@
 
         <div class="row justify-content-md-center">
             <div class="col-md-6 col-sm-12 text-center">
-                <div role="alert">
+                <div>
                     <a class="alert-link" href="<?= hash_url('/', ['wilayah' => 'provinsi']) ?>">
-                        <img class="img-fluid" style="max-height: 175px;" src="<?php echo base_url('admin/dist'); ?>/img/logositapis.png" alt>
                         <h3 class="header-title">
-                            <font color="yellow">
-                                <p> SILAKAN PILIH WILAYAH ANDA
-                            </font>
+                            <span>SILAKAN PILIH WILAYAH ANDA</span>
                         </h3>
                     </a>
                 </div>
             </div>
         </div>
         <!--    /row-->
-        <div class="row mt-2" id="kotakkategori">
+        <div class="row mt-2 justify-content-center" id="kotakkategori">
             <div class="col">
                 <!-- contenrow -->
                 <ul class="d-flex justify-content-center flex-wrap">
-                    <li onclick="showModals()">
+                    <li>
                         <a target="_blank" class="normal" style="cursor: pointer;" href="https://adbang7.lampungbaratkab.my.id/" <?php // hash_url('/', ['wilayah' => 'lambar']) 
                                                                                                                                     ?>>
                             <img src="<?php echo base_url('cssportal/img_home'); ?>/lambar.png" alt>
@@ -228,7 +227,7 @@
                             </div>
                         </a>
                     </li>
-                    <li onclick="showModals()">
+                    <li>
                         <a class="normal" style="cursor: pointer; " href="<?= hash_url('/', ['wilayah' => 'lampungselatan']) ?>">
                             <img src="<?php echo base_url('cssportal/img_home'); ?>/lamsel.png" alt>
                             <div class="caption">LAMPUNG SELATAN</div>
@@ -236,7 +235,7 @@
                             </div>
                         </a>
                     </li>
-                    <li onclick="showModals()">
+                    <li>
                         <a class="normal" style="cursor: pointer;" href="<?= hash_url('/', ['wilayah' => 'lampungtengah']) ?>">
                             <img src="<?php echo base_url('cssportal/img_home'); ?>/lamteng.png" alt>
                             <div class="caption">LAMPUNG TENGAH</div>
@@ -244,7 +243,7 @@
                             </div>
                         </a>
                     </li>
-                    <li onclick="showModals()">
+                    <li>
                         <a class="normal" style="cursor: pointer;" href="<?= hash_url('/', ['wilayah' => 'lampungtimur']) ?>">
                             <img src="<?php echo base_url('cssportal/img_home'); ?>/lamtim.png" alt>
                             <div class="caption">LAMPUNG TIMUR</div>
@@ -252,7 +251,7 @@
                             </div>
                         </a>
                     </li>
-                    <li onclick="showModals()">
+                    <li>
                         <a class="normal" style="cursor: pointer;" href="<?= hash_url('/', ['wilayah' => 'lampungutara']) ?>">
                             <img src="<?php echo base_url('cssportal/img_home'); ?>/lamut.png" alt>
                             <div class="caption">LAMPUNG UTARA</div>
@@ -260,7 +259,7 @@
                             </div>
                         </a>
                     </li>
-                    <li onclick="showModals()">
+                    <li>
                         <a class="normal" style="cursor: pointer;" href="<?= hash_url('/', ['wilayah' => 'mesuji']) ?>">
                             <img src="<?php echo base_url('cssportal/img_home'); ?>/mesuji.png" alt>
                             <div class="caption">MESUJI</div>
@@ -276,7 +275,7 @@
                             </div>
                         </a>
                     </li>
-                    <li onclick="showModals()">
+                    <li>
                         <a class="normal" style="cursor: pointer;" href="<?= hash_url('/', ['wilayah' => 'pesisirbarat']) ?>">
                             <img src="<?php echo base_url('cssportal/img_home'); ?>/pesibar.png" alt>
                             <div class="caption">PESISIR BARAT</div>
@@ -284,7 +283,7 @@
                             </div>
                         </a>
                     </li>
-                    <li onclick="showModals()">
+                    <li>
                         <a class="normal" style="cursor: pointer;" href="<?= hash_url('/', ['wilayah' => 'pringsewu']) ?>">
                             <img src="<?php echo base_url('cssportal/img_home'); ?>/pringsewu.png" alt>
                             <div class="caption">PRINGSEWU</div>
@@ -292,7 +291,7 @@
                             </div>
                         </a>
                     </li>
-                    <li onclick="showModals()">
+                    <li>
                         <a class="normal" style="cursor: pointer;" href="<?= hash_url('/', ['wilayah' => 'tanggamus']) ?>">
                             <img src="<?php echo base_url('cssportal/img_home'); ?>/tanggamus.png" alt>
                             <div class="caption">TANGGAMUS</div>
@@ -300,7 +299,7 @@
                             </div>
                         </a>
                     </li>
-                    <li onclick="showModals()">
+                    <li>
                         <a class="normal" style="cursor: pointer;" href="<?= hash_url('/', ['wilayah' => 'tulangbawang']) ?>">
                             <img src="<?php echo base_url('cssportal/img_home'); ?>/tulangbawang.png" alt>
                             <div class="caption">TULANG BAWANG</div>
@@ -308,7 +307,7 @@
                             </div>
                         </a>
                     </li>
-                    <li onclick="showModals()">
+                    <li>
                         <a class="normal" style="cursor: pointer;" href="<?= hash_url('/', ['wilayah' => 'tulangbawangbarat']) ?>">
                             <img src="<?php echo base_url('cssportal/img_home'); ?>/tbb.png" alt>
                             <div class="caption">TULANG BAWANG BARAT</div>
@@ -316,7 +315,7 @@
                             </div>
                         </a>
                     </li>
-                    <li onclick="showModals()">
+                    <li>
                         <a class="normal" style="cursor: pointer;" href="<?= hash_url('/', ['wilayah' => 'waykanan']) ?>">
                             <img src="<?php echo base_url('cssportal/img_home'); ?>/waykanan.png" alt>
                             <div class="caption">WAY KANAN</div>
@@ -324,7 +323,7 @@
                             </div>
                         </a>
                     </li>
-                    <li onclick="showModals()">
+                    <li>
                         <a class="normal" style="cursor: pointer;" href="<?= hash_url('/', ['wilayah' => 'bandarlampung']) ?>">
                             <img src="<?php echo base_url('cssportal/img_home'); ?>/balam.png" alt>
                             <div class="caption">KOTA BANDAR LAMPUNG</div>
@@ -332,7 +331,7 @@
                             </div>
                         </a>
                     </li>
-                    <li onclick="showModals()">
+                    <li>
                         <a class="normal" style="cursor: pointer;" href="<?= hash_url('/', ['wilayah' => 'metro']) ?>">
                             <img src="<?php echo base_url('cssportal/img_home'); ?>/metro.png" alt>
                             <div class="caption">KOTA METRO</div>

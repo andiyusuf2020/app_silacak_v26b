@@ -5,8 +5,7 @@
 <!-- Librari SheetJS untuk Export XLS Langsung dari Browser (Client-side) -->
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
-<!-- Content Wrapper AdminLTE v4 -->
-<div class="content-wrapper p-3">
+<div class="py-3">
     <!-- Content Header -->
     <div class="content-header mb-3 print-hide">
         <div class="container-fluid d-flex justify-content-between align-items-center">
