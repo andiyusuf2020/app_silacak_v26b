@@ -1,1 +1,0 @@
-TaAktifitasCapkinModel2026

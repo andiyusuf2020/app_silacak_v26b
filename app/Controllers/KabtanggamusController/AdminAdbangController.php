@@ -2,10 +2,8 @@
 
 namespace App\Controllers\KabtanggamusController;
 
-use App\Controllers\Sipkabkota\SuperadminController;
 
 use \Myth\Auth\Authorization\GroupModel;
-// use App\Models\KabtanggamusModel\RealApbdModel as sipdtanggamusmodel;
 use App\Models\KabtanggamusModel\RealApbdModel;
 use App\Models\KabtanggamusModel\JadwalModel;
 use App\Models\KabtanggamusModel\AnggaranKasModel;
@@ -47,7 +45,6 @@ class AdminAdbangController extends BaseController
         helper(['form', 'url', 'filesystem']);
         // Load library security untuk sanitasi
         $this->security = \Config\Services::security();
-        $this->SuperadminController = new SuperadminController();
         $this->jadwalmodel = new JadwalModel();
         $this->tausermodel = new TaUserModel();
         $this->anggaranKasModel = new AnggaranKasModel();

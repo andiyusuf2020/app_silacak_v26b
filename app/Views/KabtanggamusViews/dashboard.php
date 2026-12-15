@@ -322,30 +322,6 @@
 
             <!-- Key Metrics Overview -->
             <div class="metrics-grid">
-                <?php
-
-                use App\Models\DataApbdModel\RealApbdModel;
-
-                $this->realapbd = new RealApbdModel();
-
-                use App\Models\DataApbdModel\PendApbdModel;
-                use App\Models\DataApbdModel\RealPendApbdModel;
-
-                $this->pendapbd = new PendApbdModel();
-                $this->realpendapbd = new RealPendApbdModel();
-
-                use App\Models\CapkinModel\TaSubKegCapkin2026;
-
-                $this->subkegcapkin2026model = new TaSubKegCapkin2026();
-
-                use App\Models\CapkinModel\TaKegPokokCapkinModel;
-
-                $this->kegpokokmodal = new TaKegPokokCapkinModel();
-
-                use App\Models\CapkinModel\TaRKegPokokCapkinModel;
-
-                $this->rdkegpokokmodal = new TaRKegPokokCapkinModel();
-                ?>
                 <?php foreach ($dataopdadmin['data'] as $key => $value) { ?>
 
 
