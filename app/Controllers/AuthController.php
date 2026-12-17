@@ -150,9 +150,9 @@ class AuthController extends Controller
 
         // Validate basics first since some password rules rely on these fields
         $rules = config('Validation')->registrationRules ?? [
-            'sub_unit' => 'required|alpha_numeric_space|min_length[3]|max_length[50]',
-            'wilayah' => 'required|alpha_numeric_space|min_length[3]|max_length[30]',
-            'nama' => 'required|alpha_numeric_space|min_length[3]|max_length[50]',
+            'sub_unit' => 'required|min_length[3]|max_length[50]',
+            'wilayah' => 'required|min_length[3]|max_length[30]',
+            'nama' => 'required|min_length[3]|max_length[50]',
             'nip' => 'required|numeric|min_length[18]|max_length[18]',
             'username' => 'required|alpha_numeric_space|min_length[3]|max_length[30]|is_unique[users.username]',
             'email'    => 'required|valid_email|is_unique[users.email]',
