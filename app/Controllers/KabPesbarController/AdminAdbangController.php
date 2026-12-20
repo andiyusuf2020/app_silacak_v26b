@@ -374,7 +374,12 @@ class AdminAdbangController extends BaseController
                 } else {
                     $kdOPD = $user->kd_sub_unit;
                 }
-                $rekapData = $this->realapbdmodel->getRekapRealisasiAkunperOpd($jadwalaktif['bulan'], $akun, $kdOPD);
+                if ($kdOPD == 'Dinas Kesehatan') {
+                    $rekapData = $this->realapbdmodel->getRekapRealisasiAkunperOpdDinkes($jadwalaktif['bulan'], $akun, $kdOPD);
+                } else {
+                    $rekapData = $this->realapbdmodel->getRekapRealisasiAkunperOpd($jadwalaktif['bulan'], $akun, $kdOPD);
+                }
+                // echo dd($rekapData);
             }
             // Kirim data ke View
             $data['bulan'] = $jadwalaktif['bulan'];
@@ -445,8 +450,17 @@ class AdminAdbangController extends BaseController
                 $kdOPD = $user->kd_sub_unit;
             }
             if ($data['groupuser'] == 'skpdkab') {
-                $data['dataopdadmin'] = $this->realapbdmodel->getRekapSubSkpdperOPD($tglhasilcek, $kdOPD);
                 // echo dd($kdOPD);
+                $data['dataopdadmin'] = $this->realapbdmodel->getRekapSubSkpdperPA_OPD($tglhasilcek, $kdOPD);
+
+
+                // if ($kdOPD == 'Dinas Kesehatan') {
+                //     // $data['dataopdadmin'] = $this->realapbdmodel->getRekapSubSkpdperOPD($tglhasilcek, $kdOPD);
+                //     $data['dataopdadmin'] = $this->realapbdmodel->getRekapSubSkpdperOPDDinkes($tglhasilcek, $kdOPD);
+                //     // echo dd($data['dataopdadmin']);
+                // } else {
+                //     $data['dataopdadmin'] = $this->realapbdmodel->getRekapSubSkpdperOPD($tglhasilcek, $kdOPD);
+                // }
             }
             // Hanya enkripsi 'id' dan 'name'
             $dataopdapbds = array_map(function ($dataopdapbd) {
