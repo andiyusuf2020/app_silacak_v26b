@@ -44,6 +44,9 @@ use App\Models\KabLamtengModel\RealApbdModel as RealApbdModelLamteng;
 use App\Models\KabPesbarModel\TglApbdModel as TglApbdModelPesbar;
 use App\Models\KabPesbarModel\RealApbdModel as RealApbdModelPesbar;
 
+use App\Models\PemprovLpgModel\TglApbdModel as TglApbdModelPemprov;
+use App\Models\PemprovLpgModel\RealApbdModel as RealApbdModelPemprov;
+
 class UserController extends BaseController
 {
 
@@ -106,6 +109,10 @@ class UserController extends BaseController
         if ($wilayah == 'pesisirbarat') {
             $this->tglapbd = new TglApbdModelPesbar();
             $this->realapbdmodel = new RealApbdModelPesbar();
+        }
+        if ($wilayah == 'pemprovlampung') {
+            $this->tglapbd = new TglApbdModelPemprov();
+            $this->realapbdmodel = new RealApbdModelPemprov();
         }
     }
 

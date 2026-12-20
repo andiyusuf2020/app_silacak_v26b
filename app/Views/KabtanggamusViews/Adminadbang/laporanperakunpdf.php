@@ -240,7 +240,7 @@
     </table>
 
     <div class="footer-note">
-        Dokumen ini dicetak otomatis dari sistem pelaporan SiTAPIS-KAB Kabupaten Tanggamus.
+        Dokumen ini dicetak otomatis dari sistem pelaporan SiTAPIS-KAB <?= session()->get('namawilayah') ?>.
     </div>
 
 </body>
