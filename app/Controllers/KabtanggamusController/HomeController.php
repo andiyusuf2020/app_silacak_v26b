@@ -57,6 +57,11 @@ use App\Models\KabPesbarModel\TglApbdModel as TglApbdModelPesbar;
 use App\Models\KabPesbarModel\DataDashboardModel as DataDashboardModelPesbar;
 use App\Models\KabPesbarModel\RealisasiPendapatanModel as RealisasiPendapatanModelPesbar;
 
+use App\Models\PemprovLpgModel\RealApbdModel as RealApbdModelPemprov;
+use App\Models\PemprovLpgModel\TglApbdModel as TglApbdModelPemprov;
+use App\Models\PemprovLpgModel\DataDashboardModel as DataDashboardModelPemprov;
+use App\Models\PemprovLpgModel\RealisasiPendapatanModel as RealisasiPendapatanModelPemprov;
+
 use App\Controllers\BaseController;
 use App\Controllers\HomeKabController;
 
@@ -134,6 +139,12 @@ class HomeController extends BaseController
             $this->dataDashboardModel = new DataDashboardModelPesbar();
             $this->tglapbdmodel = new TglApbdModelPesbar();
             $this->realisasiPendapatanModel = new RealisasiPendapatanModelPesbar();
+        }
+        if (session()->get('wilayah') === 'pemprovlampung') {
+            $this->realapbdmodel = new RealApbdModelPemprov();
+            $this->dataDashboardModel = new DataDashboardModelPemprov();
+            $this->tglapbdmodel = new TglApbdModelPemprov();
+            $this->realisasiPendapatanModel = new RealisasiPendapatanModelPemprov();
         }
     }
 

@@ -62,6 +62,9 @@
                             use App\Models\KabPesbarModel\RealApbdModel as sipdPesbar;
                             use App\Models\KabPesbarModel\TglApbdModel as  tglapbdPesbar;
 
+                            use App\Models\PemprovLpgModel\RealApbdModel as sipdPemprov;
+                            use App\Models\PemprovLpgModel\TglApbdModel as  tglapbdPemprov;
+
 
                             if ($wilayah == 'tanggamus') {
                                 $this->sipd = new sipdtanggamus();
@@ -117,6 +120,11 @@
                             if ($wilayah == 'pesisirbarat') {
                                 $this->sipd = new sipdPesbar();
                                 $this->tglapbd = new tglapbdPesbar();
+                                // $tgldata = $this->tglapbdtanggamus->tgldataaktif();
+                            }
+                            if ($wilayah == 'pemprovlampung') {
+                                $this->sipd = new sipdPemprov();
+                                $this->tglapbd = new tglapbdPemprov();
                                 // $tgldata = $this->tglapbdtanggamus->tgldataaktif();
                             }
                             echo '<select name="sub_unit" class="form-control">';

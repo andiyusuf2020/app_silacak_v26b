@@ -81,7 +81,7 @@
                     <h2>PEMERINTAH <?= strtoupper(session()->get('namawilayah')) ?></h2>
                     <h2>BAGIAN ADMINISTRASI PEMBANGUNAN SEKRETARIAT DAERAH <?= strtoupper(session()->get('namawilayah')) ?></h2>
                     <h2>REKAPITULASI CAPAIAN KINERJA DAN EFISIENSI ANGGARAN PER SKPD</h2>
-                    <h4>SAMPAI BULAN: <?= strtoupper($bulan_nama) ?></h4>
+                    <h4>SAMPAI: <?= strtoupper($bulan_nama) ?></h4>
                     <!-- <p style="font-style: italic; font-size: 9px;">*Data diurutkan berdasarkan Capaian Kinerja Output Belanja Tertinggi</p> -->
                 </th>
             </tr>

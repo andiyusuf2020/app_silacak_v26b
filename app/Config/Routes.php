@@ -35,6 +35,43 @@ $routes->group('provinsi/superadmin', ['filter' => 'role:superadmin'], function 
     $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
     $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
 });
+/** 
+ * ROUTE For Provinsi LRFK Sitapis-Kab 2026=======================================================
+ * ==============================================================================================
+ */
+$routes->get('pemprovlampung', 'KabtanggamusController\HomeController::dashboard');
+$routes->group('pemprovlampung/Adminadbang', ['filter' => 'role:Adminadbang'], function ($routes) {
+    $routes->get('', 'PemprovLpgController\AdminAdbangController::index');
+    $routes->get('dataperopd', 'PemprovLpgController\AdminAdbangController::dataperopd');
+    $routes->post('rekap/update_sro', 'PemprovLpgController\AdminAdbangController::update_sro');
+    $routes->get('getChartDataOpdRangking', 'PemprovLpgController\AdminAdbangController::getChartDataOpdRangking');
+    $routes->post('uploadapbd', 'PemprovLpgController\AdminAdbangController::uploadapbd');
+    $routes->post('exportExcelLrfkOpd', 'PemprovLpgController\AdminAdbangController::exportExcelLrfkOpd');
+    $routes->get('realisasi/get-tren-bulanan', 'PemprovLpgController\AdminAdbangController::getTrenBulanan');
+    $routes->get('realisasi/get-summary', 'PemprovLpgController\AdminAdbangController::getSummaryByPeriode'); // Endpoint AJAX Filter
+    $routes->post('realisasi/store', 'PemprovLpgController\AdminAdbangController::storependapatan'); ///====for user adminadbang
+    $routes->get('realisasi/get-detail/(:num)', 'PemprovLpgController\AdminAdbangController::getDetail/$1');
+    $routes->post('realisasi/update/(:num)', 'PemprovLpgController\AdminAdbangController::update/$1');
+    $routes->post('realisasi/delete/(:num)', 'PemprovLpgController\AdminAdbangController::delete/$1');
+    $routes->get('realisasi/data-list', 'PemprovLpgController\AdminAdbangController::listData');
+    $routes->post('dashboard-stats/update', 'PemprovLpgController\AdminAdbangController::updatedatadashboard');
+    $routes->get('realisasi/export-excel-pendapatan', 'PemprovLpgController\AdminAdbangController::exportExcelPendapatan');
+    $routes->post('realisasi/export-pdf-pendapatan', 'PemprovLpgController\AdminAdbangController::exportPdfrealisasiPendapatan');
+    $routes->get('tampillaporanperakun', 'PemprovLpgController\AdminAdbangController::getDataperAkun');
+    $routes->post('cetakpdfrekap', 'PemprovLpgController\AdminAdbangController::cetakpdfrekapperakun');
+    $routes->get('daftaruser', 'UserController\Kabtanggamus\UserController::index');
+    $routes->get('updateuser', 'UserController\Kabtanggamus\UserController::updateuser');
+    $routes->post('updateuser/simpan-profil-nip', 'UserController\Kabtanggamus\UserController::simpanProfilNip');
+    $routes->post('groupset', 'UserController\Kabtanggamus\UserController::changeGroup');
+    $routes->post('opdset', 'UserController\Kabtanggamus\UserController::simpanubahopd');
+    $routes->post('opdsetpass', 'UserController\Kabtanggamus\UserController::setPassword');
+    $routes->post('anggaran-kas/store', 'PemprovLpgController\AdminAdbangController::storeangkas_ajax');
+    $routes->get('anggaran-kas/export-pdf', 'PemprovLpgController\AdminAdbangController::exportPdfAnggaranKas');
+    $routes->get('anggaran-kas/export-pdf-admin', 'PemprovLpgController\AdminAdbangController::exportPdfLaporanAngkasAdmin');
+    $routes->get('rekap/exportXlsx', 'PemprovLpgController\AdminAdbangController::exportXlsxRekapSKPD');
+    $routes->get('rekap/exportPdf', 'PemprovLpgController\AdminAdbangController::exportPdfRekapSKPD');
+});
+
 // Routes for the wilayah.
 $routes->get('lambar', 'HomeKabController::lambar');
 // $routes->get('lampungtimur', 'HomeKabController::lampungtimur');

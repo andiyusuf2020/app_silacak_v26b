@@ -168,7 +168,10 @@
         <div class="row justify-content-md-center">
             <div class="col-md-6 col-sm-12 text-center">
                 <div role="alert">
-                    <img class="img-fluid" style="max-height: 200px;" src="<?php echo base_url('cssportal/img_home'); ?>/lampung.png" alt="Logo Provinsi Lampung">
+                    <a class="normal" style="cursor: pointer; " href="<?= hash_url('/', ['wilayah' => 'pemprovlampung']) ?>">
+                        <img class="img-fluid" style="max-height: 200px;" src="<?php echo base_url('cssportal/img_home'); ?>/lampung.png" alt="Logo Provinsi Lampung">
+                    </a>
+
 
                 </div>
             </div>

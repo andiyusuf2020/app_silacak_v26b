@@ -723,10 +723,10 @@ class AdminAdbangController extends BaseController
             10 => 'Oktober',
             11 => 'November',
             12 => 'Desember',
-            13 => 'Triwulan I (Maret)',
-            14 => 'Triwulan II (Juni)',
-            15 => 'Triwulan III (September)',
-            16 => 'Triwulan IV (Desember)',
+            13 => 'Maret',
+            14 => 'Juni',
+            15 => 'September',
+            16 => 'Desember',
         ];
 
         $intBulan = (int)$varbulan;
@@ -741,8 +741,28 @@ class AdminAdbangController extends BaseController
                 16 => '12',
             ];
             $bulan = $mapTriwulanBulan[$intBulan];
+            $namapriode = [
+                13 => 'Triwulan I (Maret)',
+                14 => 'Triwulan II (Juni)',
+                15 => 'Triwulan III (September)',
+                16 => 'Triwulan IV (Desember)',
+            ];
         } else {
             $bulan = str_pad($varbulan, 2, '0', STR_PAD_LEFT);
+            $namapriode = [
+                1  => 'Bulan Januari',
+                2  => 'Bulan Februari',
+                3  => 'Bulan Maret',
+                4  => 'Bulan April',
+                5  => 'Bulan Mei',
+                6  => 'Bulan Juni',
+                7  => 'Bulan Juli',
+                8  => 'Bulan Agustus',
+                9  => 'Bulan September',
+                10 => 'Bulan Oktober',
+                11 => 'Bulan November',
+                12 => 'Bulan Desember',
+            ];
         }
 
         // Validasi format bulan (harus 01-12)
@@ -860,10 +880,10 @@ class AdminAdbangController extends BaseController
             10 => 'Oktober',
             11 => 'November',
             12 => 'Desember',
-            13 => 'Triwulan I (Maret)',
-            14 => 'Triwulan II (Juni)',
-            15 => 'Triwulan III (September)',
-            16 => 'Triwulan IV (Desember)',
+            13 => 'Maret',
+            14 => 'Juni',
+            15 => 'September',
+            16 => 'Desember',
         ];
 
         $intBulan = (int)$varbulan;
@@ -878,8 +898,28 @@ class AdminAdbangController extends BaseController
                 16 => '12',
             ];
             $bulan = $mapTriwulanBulan[$intBulan];
+            $namapriode = [
+                13 => 'Triwulan I (Maret)',
+                14 => 'Triwulan II (Juni)',
+                15 => 'Triwulan III (September)',
+                16 => 'Triwulan IV (Desember)',
+            ];
         } else {
             $bulan = str_pad($varbulan, 2, '0', STR_PAD_LEFT);
+            $namapriode = [
+                1  => 'Bulan Januari',
+                2  => 'Bulan Februari',
+                3  => 'Bulan Maret',
+                4  => 'Bulan April',
+                5  => 'Bulan Mei',
+                6  => 'Bulan Juni',
+                7  => 'Bulan Juli',
+                8  => 'Bulan Agustus',
+                9  => 'Bulan September',
+                10 => 'Bulan Oktober',
+                11 => 'Bulan November',
+                12 => 'Bulan Desember',
+            ];
         }
 
         // Validasi format bulan (harus 01-12)
@@ -903,7 +943,7 @@ class AdminAdbangController extends BaseController
 
         $data = [
             'title'      => 'Rekapitulasi Per SKPD',
-            'bulan_nama' => $bulanNama,
+            'bulan_nama' => $namapriode[$intBulan] ?? 'Bulan Tidak Valid',
             'dataRekap'  => $dataRekap,
             'logo'       => $logoBase64, // Dikirim ke view
         ];

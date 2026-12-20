@@ -158,6 +158,14 @@ class HomeKabController extends BaseController
             session()->set('logobupati', 'cssportal/img_home/bupati_pesbar.png');
             session()->set('logowakil', 'cssportal/img_home/wabup_pesbar.png');
             return redirect()->to(base_url('pesisirbarat'));
+        } elseif ($wilayah === 'pemprovlampung') {
+            // return view('maintenis/soon');
+            session()->set('wilayah', 'pemprovlampung');
+            session()->set('namawilayah', 'Provinsi Lampung');
+            session()->set('logokabkota', 'cssportal/img_home/lampung.png');
+            session()->set('logobupati', 'cssportal/img_home/gubernur.png');
+            session()->set('logowakil', 'cssportal/img_home/wagub.png');
+            return redirect()->to(base_url('pemprovlampung'));
         } else {
             // Handle the case when the wilayah parameter is not recognized
             // You can choose to show an error page or redirect to a default page
